@@ -1,0 +1,21 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const port = Number(process.env.E2E_PORT ?? 3100);
+
+export default defineConfig({
+  testDir: "e2e",
+  fullyParallel: true,
+  retries: process.env.CI ? 1 : 0,
+  use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure" },
+  projects: [
+    // Small Android phone first: the most common way members will use EnableU.
+    { name: "mobile", use: { ...devices["Pixel 5"], channel: process.env.PW_CHANNEL } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL } },
+  ],
+  webServer: {
+    command: `pnpm start -p ${port}`,
+    url: `http://localhost:${port}/en`,
+    reuseExistingServer: !process.env.CI,
+    timeout: 60_000,
+  },
+});
