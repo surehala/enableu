@@ -1,0 +1,10 @@
+{
+  "_comment": "Keys whose wording affects safety, consent, money or legal meaning. A native speaker must review these in Kannada and Hindi before public launch. Everything else may ship as a checked machine draft.",
+  "keys": [
+    "home.safetyBody",
+    "home.neverPay",
+    "home.impactNote",
+    "home.howStep3",
+    "home.howStep4"
+  ]
+}

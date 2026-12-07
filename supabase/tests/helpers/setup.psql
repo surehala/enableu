@@ -1,0 +1,54 @@
+-- Test helpers, created inside each test's transaction (rolled back at the end).
+create schema if not exists tests;
+grant usage on schema tests to anon, authenticated;
+
+create or replace function tests.new_user(p_name text, p_phone text, p_is_test boolean default false)
+returns uuid language plpgsql security definer set search_path = '' as $$
+declare v uuid;
+begin
+  insert into auth.users (phone, phone_confirmed_at) values (p_phone, now()) returning id into v;
+  insert into public.profiles (id, display_name, locality_id, is_test)
+  values (v, p_name, (select id from public.localities where slug = 'jayanagar'), p_is_test);
+  return v;
+end $$;
+
+create or replace function tests.make_admin(p_user uuid)
+returns void language sql security definer set search_path = '' as $$
+  insert into public.staff_roles (user_id, role) values (p_user, 'admin')
+$$;
+
+-- Switch the current transaction to act as a signed-in member, anonymous visitor, or back to the owner.
+create or replace function tests.as_user(p_user uuid) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
+  perform set_config('role', 'authenticated', true);
+end $$;
+create or replace function tests.as_anon() returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('role', 'anon')::text, true);
+  perform set_config('role', 'anon', true);
+end $$;
+create or replace function tests.as_owner() returns void language plpgsql as $$
+begin
+  perform set_config('role', 'postgres', true);
+  perform set_config('request.jwt.claims', '', true);
+end $$;
+grant execute on all functions in schema tests to anon, authenticated;
+
+create or replace function tests.cat(p_slug text) returns smallint language sql stable as $$
+  select id from public.categories where slug = p_slug $$;
+create or replace function tests.loc(p_slug text) returns smallint language sql stable as $$
+  select id from public.localities where slug = p_slug $$;
+
+-- Creates an item + draft listing as the current user and returns the listing id.
+create or replace function tests.draft_listing(p_owner uuid, p_category text, p_title text)
+returns uuid language plpgsql as $$
+declare v_item uuid; v_listing uuid;
+begin
+  insert into public.items (owner_id, category_id, title, condition, ownership_declared_at)
+  values (p_owner, tests.cat(p_category), p_title, 'good', now()) returning id into v_item;
+  insert into public.listings (item_id, owner_id, locality_id)
+  values (v_item, p_owner, tests.loc('jayanagar')) returning id into v_listing;
+  return v_listing;
+end $$;
+grant execute on all functions in schema tests to anon, authenticated;

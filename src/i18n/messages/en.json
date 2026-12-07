@@ -1,0 +1,47 @@
+{
+  "_meta": { "status": "reviewed", "language": "en" },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "siteName": "EnableU",
+    "tagline": "Helping people. Enabling possibilities.",
+    "languageLabel": "Language",
+    "homeLink": "EnableU home",
+    "previewBanner": "Preview version. Not open to the public yet."
+  },
+  "nav": {
+    "findEquipment": "Find equipment",
+    "shareEquipment": "Share equipment",
+    "howItWorks": "How it works",
+    "about": "About",
+    "joinFree": "Join free"
+  },
+  "home": {
+    "heroTitle": "Helping people. Enabling possibilities.",
+    "heroBody": "A community where assistive equipment finds a new purpose, and people find more ways to move, participate and live independently. Find the equipment you need, share what you no longer use, or join a growing circle of people helping people.",
+    "ctaFind": "Find equipment",
+    "ctaShare": "Share equipment",
+    "ctaJoin": "Join our community, free",
+    "trustLine": "Free to join. Built on care, trust and community.",
+    "howTitle": "How it works",
+    "howStep1": "Search, or tell us what you need.",
+    "howStep2": "Have equipment sitting unused? Share it.",
+    "howStep3": "When there's a good match, both sides agree before any contact is shared.",
+    "howStep4": "You meet, check the item together, and both confirm the handover.",
+    "impactTitle": "Our community so far",
+    "impactEmpty": "We're just getting started. Be part of our founding community.",
+    "impactMembers": "{count} community members",
+    "impactItems": "{count} items shared",
+    "impactPeople": "{count} people helped",
+    "impactNote": "These numbers count only handovers that both people have confirmed.",
+    "safetyTitle": "Safety first",
+    "safetyBody": "EnableU connects people and equipment. It does not prescribe medical devices or guarantee that an item is clinically suitable. Some items need a qualified review before they can be handed over.",
+    "neverPay": "EnableU is free. Nobody should ever ask you for money, a deposit or a fee."
+  },
+  "footer": {
+    "rights": "EnableU. People Helping People.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "accessibility": "Accessibility",
+    "contact": "Contact"
+  }
+}
