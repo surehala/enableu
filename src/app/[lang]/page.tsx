@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { format, getMessages, type Messages } from "@/i18n/dictionaries";
-import { createSupabasePublicClient } from "@/lib/supabase/public";
+import { getPublicImpact } from "@/lib/public-data";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -76,10 +76,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 // Real numbers only. Before there is activity, or if the database is not
 // reachable, show an honest invitation instead of placeholder figures.
 async function Impact({ t }: { t: Messages }) {
-  const client = createSupabasePublicClient();
-  const { data } = client ? await client.rpc("get_public_impact").single<{
-    community_members: number; items_shared: number; people_helped: number;
-  }>() : { data: null };
+  const data = await getPublicImpact();
 
   if (!data || data.items_shared === 0) {
     return <p className="mt-4 text-lg">{t.home.impactEmpty}</p>;

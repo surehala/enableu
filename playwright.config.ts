@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.E2E_PORT ?? 3100);
+// Optional: point at a preinstalled Chromium instead of the one Playwright downloads.
+const launchOptions = process.env.PW_EXECUTABLE_PATH ? { executablePath: process.env.PW_EXECUTABLE_PATH } : {};
 
 export default defineConfig({
   testDir: "e2e",
@@ -9,8 +11,8 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure" },
   projects: [
     // Small Android phone first: the most common way members will use EnableU.
-    { name: "mobile", use: { ...devices["Pixel 5"], channel: process.env.PW_CHANNEL } },
-    { name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL } },
+    { name: "mobile", use: { ...devices["Pixel 5"], channel: process.env.PW_CHANNEL, launchOptions } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL, launchOptions } },
   ],
   webServer: {
     command: `pnpm start -p ${port}`,

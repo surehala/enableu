@@ -9,7 +9,8 @@
     "tagline": "Helping people. Enabling possibilities.",
     "languageLabel": "Language",
     "homeLink": "EnableU home",
-    "previewBanner": "Preview version. Not open to the public yet."
+    "previewBanner": "Preview version. Not open to the public yet.",
+    "errorSummaryTitle": "Please check the following"
   },
   "nav": {
     "findEquipment": "Find equipment",
@@ -74,7 +75,10 @@
       "rate_limited": "Too many attempts. Please wait a minute and try again.",
       "send_failed": "We couldn't send the code just now. Please try again, or use email instead.",
       "expired": "Your sign-in step expired. Please start again."
-    }
+    },
+    "sending": "Sending…",
+    "checking": "Checking…",
+    "resent": "A new code is on its way."
   },
   "welcome": {
     "title": "Welcome to the EnableU Circle",
@@ -99,6 +103,14 @@
       "locality": "Please choose your area.",
       "terms": "Please agree to the Terms and Privacy notice to continue.",
       "save_failed": "We couldn't save your details. Please try again."
-    }
+    },
+    "localityPlaceholder": "Choose your area",
+    "saving": "Saving…"
+  },
+  "account": {
+    "title": "Your account",
+    "greeting": "Hello, {name}.",
+    "comingSoon": "Your listings and requests will appear here soon.",
+    "adminLink": "Open the coordinator console"
   }
 }
