@@ -6,7 +6,7 @@ create or replace function tests.new_user(p_name text, p_phone text, p_is_test b
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare v uuid;
 begin
-  insert into auth.users (phone, phone_confirmed_at) values (p_phone, now()) returning id into v;
+  insert into auth.users (id, phone, phone_confirmed_at) values (gen_random_uuid(), p_phone, now()) returning id into v;
   insert into public.profiles (id, display_name, locality_id, is_test)
   values (v, p_name, (select id from public.localities where slug = 'jayanagar'), p_is_test);
   return v;
