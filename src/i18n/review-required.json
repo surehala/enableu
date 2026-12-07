@@ -5,6 +5,11 @@
     "home.neverPay",
     "home.impactNote",
     "home.howStep3",
-    "home.howStep4"
+    "home.howStep4",
+    "auth.phoneProofNote",
+    "welcome.termsLabel",
+    "welcome.updatesLabel",
+    "welcome.transactionalNote",
+    "welcome.intro"
   ]
 }

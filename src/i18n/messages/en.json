@@ -1,5 +1,8 @@
 {
-  "_meta": { "status": "reviewed", "language": "en" },
+  "_meta": {
+    "status": "reviewed",
+    "language": "en"
+  },
   "common": {
     "skipToContent": "Skip to main content",
     "siteName": "EnableU",
@@ -43,5 +46,59 @@
     "terms": "Terms",
     "accessibility": "Accessibility",
     "contact": "Contact"
+  },
+  "auth": {
+    "signInTitle": "Sign in or join EnableU",
+    "signInIntro": "We'll send you a 6-digit code. No password needed. Joining is free.",
+    "methodLegend": "How should we send your code?",
+    "methodPhone": "By SMS to my mobile",
+    "methodEmail": "By email",
+    "phoneLabel": "Mobile number",
+    "phoneHint": "10-digit Indian mobile number, for example 98450 12345",
+    "emailLabel": "Email address",
+    "sendCode": "Send my code",
+    "phoneUnavailable": "Sign-in by SMS is not switched on yet. Please use email for now.",
+    "phoneProofNote": "A code proves you can use this number or email. It does not verify who you are.",
+    "verifyTitle": "Enter your code",
+    "verifySentTo": "We sent a code to {target}.",
+    "codeLabel": "6-digit code",
+    "verify": "Continue",
+    "resend": "Didn't get it? Send a new code",
+    "useOther": "Use a different number or email",
+    "signOut": "Sign out",
+    "errors": {
+      "invalid_phone": "Please enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.",
+      "invalid_email": "Please enter an email address like name@example.com.",
+      "invalid_code": "Please enter the 6 digits from your message.",
+      "wrong_code": "That code didn't work. It may be mistyped or expired. Try again or send a new code.",
+      "rate_limited": "Too many attempts. Please wait a minute and try again.",
+      "send_failed": "We couldn't send the code just now. Please try again, or use email instead.",
+      "expired": "Your sign-in step expired. Please start again."
+    }
+  },
+  "welcome": {
+    "title": "Welcome to the EnableU Circle",
+    "intro": "A few details help us show you nearby equipment. We never ask about diagnosis or disability.",
+    "nameLabel": "What should we call you?",
+    "nameHint": "A first name or nickname is fine. Others see it only when you agree to a handover.",
+    "localityLabel": "Your area in Bengaluru",
+    "localityHint": "We only show your area, never your address.",
+    "languageLabel": "Preferred language",
+    "participationLegend": "How would you like to take part? Choose any.",
+    "roleGiver": "Share equipment I no longer use",
+    "roleSeeker": "Find equipment for myself",
+    "roleCaregiver": "Find equipment for someone I care for",
+    "roleVolunteer": "Volunteer or help others",
+    "roleProfessional": "I'm a therapist or professional",
+    "termsLabel": "I agree to the Terms and Privacy notice.",
+    "updatesLabel": "Send me occasional community updates. (Optional, you can stop any time.)",
+    "transactionalNote": "We will always send messages about your own listings, requests and handovers.",
+    "submit": "Join the community",
+    "errors": {
+      "name": "Please tell us what to call you.",
+      "locality": "Please choose your area.",
+      "terms": "Please agree to the Terms and Privacy notice to continue.",
+      "save_failed": "We couldn't save your details. Please try again."
+    }
   }
 }
