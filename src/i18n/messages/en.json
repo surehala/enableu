@@ -105,7 +105,7 @@
       "locality": "Please choose your area.",
       "terms": "Please agree to the Terms and Conditions and the Privacy notice to continue.",
       "save_failed": "We couldn't save your details. Please try again.",
-      "risk": "Please confirm that you understand this to continue."
+      "risk": "Please tick the box to confirm that equipment is passed on as it is and you use it at your own risk."
     },
     "localityPlaceholder": "Choose your area",
     "saving": "Saving…",

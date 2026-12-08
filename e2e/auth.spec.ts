@@ -47,7 +47,7 @@ test.describe("sign-up with a phone code", () => {
     await page.getByRole("button", { name: "Join the community" }).click();
     const alert = page.getByRole("main").getByRole("alert");
     await expect(alert).toContainText("Please agree to the Terms and Conditions");
-    await expect(alert).toContainText("Please confirm that you understand this");
+    await expect(alert).toContainText("Please tick the box to confirm that equipment is passed on as it is");
 
     // The key points are always on screen, and the full Terms open in place.
     const keyPoints = page.getByRole("region", { name: "Before you join, please read" });
@@ -58,7 +58,7 @@ test.describe("sign-up with a phone code", () => {
     // Both ticks are needed: one alone is not enough.
     await page.getByLabel(/I have read and agree to the Terms and Conditions/).check();
     await page.getByRole("button", { name: "Join the community" }).click();
-    await expect(alert).toContainText("Please confirm that you understand this");
+    await expect(alert).toContainText("Please tick the box to confirm that equipment is passed on as it is");
     await expect(alert).not.toContainText("Please agree to the Terms");
     await page.getByLabel(/only lists items and connects people/).check();
     await page.getByLabel("Share equipment I no longer use").check();
