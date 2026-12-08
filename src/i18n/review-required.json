@@ -13,6 +13,16 @@
     "welcome.intro",
     "welcome.readLegal",
     "legal.draftBanner",
-    "legal.englishOnly"
+    "legal.englishOnly",
+    "welcome.keyPointsTitle",
+    "welcome.keyPoint1",
+    "welcome.keyPoint2",
+    "welcome.keyPoint3",
+    "welcome.keyPoint4",
+    "welcome.keyPoint5",
+    "welcome.keyPoint6",
+    "welcome.riskLabel",
+    "welcome.errors.risk",
+    "welcome.fullTerms"
   ]
 }

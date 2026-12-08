@@ -38,18 +38,18 @@ begin
     (v_giver, 'Test Giver Meena', 'kn', loc_jaya, '{giver}', true),
     (v_seeker, 'Test Seeker Arjun', 'en', loc_bsk, '{caregiver}', true);
   insert into public.consents (user_id, consent_type, granted, policy_version)
-  select u, t::public.consent_type, t <> 'community_updates', '2026-12-draft'
+  select u, t::public.consent_type, t <> 'community_updates', '2026-12-draft-2'
   from unnest(array[v_coord, v_giver, v_seeker]) u, unnest(array['terms','privacy','transactional_notices','community_updates']) t;
   insert into public.staff_roles (user_id, role) values (v_coord, 'admin');
 
   -- Held records taken by the coordinator.
   insert into public.assisted_contacts (display_name, phone_e164, locality_id, preferred_language, consent_method,
     policy_version, consent_recorded_by, is_test)
-  values ('Test Held Giver Lakshmi', '+919000000101', loc_jaya, 'kn', 'phone_call', '2026-12-draft', v_coord, true)
+  values ('Test Held Giver Lakshmi', '+919000000101', loc_jaya, 'kn', 'phone_call', '2026-12-draft-2', v_coord, true)
   returning id into v_held_giver;
   insert into public.assisted_contacts (display_name, alt_contact_note, locality_id, preferred_language, consent_method,
     policy_version, consent_recorded_by, is_test)
-  values ('Test Held Seeker Ravi', 'Call via daughter, weekdays after 6 pm', loc_bsk, 'en', 'in_person', '2026-12-draft', v_coord, true)
+  values ('Test Held Seeker Ravi', 'Call via daughter, weekdays after 6 pm', loc_bsk, 'en', 'in_person', '2026-12-draft-2', v_coord, true)
   returning id into v_held_seeker;
 
   -- Listings waiting for review: one of each pathway, of different ages.

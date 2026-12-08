@@ -22,7 +22,7 @@ select throws_ok($$ select public.create_assisted_contact('Dup', '+919845000001'
   'P0001', null, 'the same phone cannot be added twice');
 select is((select consent_recorded_by from public.assisted_contacts where id = :'giver'), :'coord'::uuid,
   'records who took the consent');
-select is((select policy_version from public.assisted_contacts where id = :'giver'), '2026-12-draft',
+select is((select policy_version from public.assisted_contacts where id = :'giver'), '2026-12-draft-2',
   'records the policy version agreed to');
 select tests.as_owner();
 

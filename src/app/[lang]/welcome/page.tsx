@@ -6,6 +6,8 @@ import { getMessages } from "@/i18n/dictionaries";
 import { hasProfile, requireUser } from "@/lib/auth";
 import { safeNext } from "@/lib/safe-next";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { terms } from "@/content/legal";
+import { LegalSections } from "@/components/legal-page";
 import { WelcomeForm } from "./welcome-form";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/welcome">): Promise<Metadata> {
@@ -46,6 +48,7 @@ async function WelcomeBody({ lang, searchParams }: { lang: string; searchParams:
         next={next}
         localities={localities}
         languages={locales.map((code) => ({ code, name: localeNames[code] }))}
+        fullTerms={<LegalSections sections={terms} headingLevel={3} idPrefix="t-" />}
         copy={{
           nameLabel: t.welcome.nameLabel, nameHint: t.welcome.nameHint,
           localityLabel: t.welcome.localityLabel, localityHint: t.welcome.localityHint, localityPlaceholder: t.welcome.localityPlaceholder,
@@ -54,7 +57,9 @@ async function WelcomeBody({ lang, searchParams }: { lang: string; searchParams:
             giver: t.welcome.roleGiver, seeker: t.welcome.roleSeeker, caregiver: t.welcome.roleCaregiver,
             volunteer: t.welcome.roleVolunteer, professional: t.welcome.roleProfessional,
           },
-          termsLabel: t.welcome.termsLabel, updatesLabel: t.welcome.updatesLabel,
+          termsLabel: t.welcome.termsLabel, riskLabel: t.welcome.riskLabel, keyPointsTitle: t.welcome.keyPointsTitle,
+          keyPoints: [t.welcome.keyPoint1, t.welcome.keyPoint2, t.welcome.keyPoint3, t.welcome.keyPoint4, t.welcome.keyPoint5, t.welcome.keyPoint6],
+          fullTerms: t.welcome.fullTerms, updatesLabel: t.welcome.updatesLabel,
           readLegal: t.welcome.readLegal, termsLink: t.welcome.termsLink, privacyLink: t.welcome.privacyLink, opensNewTab: t.common.opensNewTab,
           transactionalNote: t.welcome.transactionalNote, submit: t.welcome.submit, saving: t.welcome.saving,
           errorTitle: t.common.errorSummaryTitle,

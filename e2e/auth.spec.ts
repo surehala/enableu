@@ -45,9 +45,22 @@ test.describe("sign-up with a phone code", () => {
     await page.getByLabel("Your area in Bengaluru").selectOption({ label: "Jayanagar" });
     await expect(page.getByLabel(/community updates/)).not.toBeChecked();
     await page.getByRole("button", { name: "Join the community" }).click();
-    await expect(page.getByRole("main").getByRole("alert")).toContainText("Please agree to the Terms and Conditions");
+    const alert = page.getByRole("main").getByRole("alert");
+    await expect(alert).toContainText("Please agree to the Terms and Conditions");
+    await expect(alert).toContainText("Please confirm that you understand this");
 
-    await page.getByLabel(/I agree to the Terms and Conditions/).check();
+    // The key points are always on screen, and the full Terms open in place.
+    const keyPoints = page.getByRole("region", { name: "Before you join, please read" });
+    await expect(keyPoints).toContainText("You use it at your own risk.");
+    await page.getByText("Read the full Terms and Conditions here").click();
+    await expect(page.getByRole("heading", { name: "10. Limits of our responsibility" })).toBeVisible();
+
+    // Both ticks are needed: one alone is not enough.
+    await page.getByLabel(/I have read and agree to the Terms and Conditions/).check();
+    await page.getByRole("button", { name: "Join the community" }).click();
+    await expect(alert).toContainText("Please confirm that you understand this");
+    await expect(alert).not.toContainText("Please agree to the Terms");
+    await page.getByLabel(/only lists items and connects people/).check();
     await page.getByLabel("Share equipment I no longer use").check();
     await page.getByRole("button", { name: "Join the community" }).click();
     await expect(page).toHaveURL(/\/en\/account$/);
@@ -58,6 +71,10 @@ test.describe("sign-up with a phone code", () => {
        join auth.users u on u.id = c.user_id where u.phone = '91${phone}'`,
     );
     expect(consents).toBe("community_updates=false,privacy=true,terms=true,transactional_notices=true");
+    const versions = sql(
+      `select string_agg(distinct policy_version, ',') from public.consents c join auth.users u on u.id = c.user_id where u.phone = '91${phone}'`,
+    );
+    expect(versions).toBe("2026-12-draft-2");
 
     // Signing out ends the session; private pages send visitors back to sign in.
     await page.getByRole("button", { name: "Sign out" }).click();

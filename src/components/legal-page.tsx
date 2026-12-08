@@ -5,7 +5,7 @@ import type { LegalSection } from "@/content/legal";
 
 const TBC = "to be confirmed";
 
-function fill(text: string): string {
+export function fill(text: string): string {
   return text
     .replaceAll("{appName}", brand.name)
     .replaceAll("{operator}", operator.legalName ?? `the ${brand.name} founders (legal operator ${TBC})`)
@@ -32,19 +32,25 @@ export async function LegalPage({ lang, title, sections }: { lang: string; title
             ))}
           </ul>
         </nav>
-        {sections.map((s) => (
-          <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="mt-8 scroll-mt-4">
-            <h2 id={`${s.id}-h`} className="text-xl font-bold">{fill(s.heading)}</h2>
-            {s.body.map((part, i) =>
-              Array.isArray(part) ? (
-                <ul key={i} className="mt-3 list-disc space-y-2 pl-6">{part.map((li, j) => <li key={j}>{fill(li)}</li>)}</ul>
-              ) : (
-                <p key={i} className="mt-3 leading-relaxed">{fill(part)}</p>
-              ),
-            )}
-          </section>
-        ))}
+        <LegalSections sections={sections} />
       </article>
     </div>
   );
+}
+
+/** The body of a legal document. Also shown inside the sign-up step so people can read it without leaving. */
+export function LegalSections({ sections, headingLevel = 2, idPrefix = "" }: { sections: LegalSection[]; headingLevel?: 2 | 3; idPrefix?: string }) {
+  const H = headingLevel === 2 ? "h2" : "h3";
+  return sections.map((s) => (
+    <section key={s.id} id={`${idPrefix}${s.id}`} aria-labelledby={`${idPrefix}${s.id}-h`} className="mt-8 scroll-mt-4 first:mt-0">
+      <H id={`${idPrefix}${s.id}-h`} className={headingLevel === 2 ? "text-xl font-bold" : "text-lg font-bold"}>{fill(s.heading)}</H>
+      {s.body.map((part, i) =>
+        Array.isArray(part) ? (
+          <ul key={i} className="mt-3 list-disc space-y-2 pl-6">{part.map((li, j) => <li key={j}>{fill(li)}</li>)}</ul>
+        ) : (
+          <p key={i} className="mt-3 leading-relaxed">{fill(part)}</p>
+        ),
+      )}
+    </section>
+  ));
 }

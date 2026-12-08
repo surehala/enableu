@@ -22,12 +22,14 @@ export async function completeProfile(lang: string, _prev: FormState, formData: 
     language: String(formData.get("language") ?? lang),
     updates: formData.get("updates") === "on" ? "on" : "",
     terms: formData.get("terms") === "on" ? "on" : "",
+    risk: formData.get("risk") === "on" ? "on" : "",
     roles: formData.getAll("roles").map(String).join(","),
   };
   const errors: Record<string, string> = {};
   if (!z.string().min(1).max(60).safeParse(values.name).success) errors.name = t.welcome.errors.name;
   const localityId = Number(values.locality);
   if (!Number.isInteger(localityId) || localityId <= 0) errors.locality = t.welcome.errors.locality;
+  if (!values.risk) errors.risk = t.welcome.errors.risk;
   if (!values.terms) errors.terms = t.welcome.errors.terms;
   if (Object.keys(errors).length) return { errors, values };
 

@@ -29,8 +29,9 @@ async function Body() {
     .order("created_at", { ascending: false }).limit(100);
   if (!data?.length) return <Card className="mt-4"><p>No changes recorded yet.</p></Card>;
   const fmt = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+  // Focusable so keyboard users can scroll the table sideways on small screens (WCAG 2.1.1).
   return (
-    <div className="mt-4 overflow-x-auto">
+    <div role="region" aria-label="Recent changes" tabIndex={0} className="mt-4 overflow-x-auto">
       <table className="w-full min-w-[720px] border-collapse text-left text-sm">
         <thead><tr className="border-b-2 border-line"><th className="p-2">When (IST)</th><th className="p-2">What</th><th className="p-2">Change</th><th className="p-2">By</th></tr></thead>
         <tbody>

@@ -96,7 +96,7 @@
     "roleCaregiver": "Find equipment for someone I care for",
     "roleVolunteer": "Volunteer or help others",
     "roleProfessional": "I'm a therapist or professional",
-    "termsLabel": "I agree to the Terms and Conditions and the Privacy notice.",
+    "termsLabel": "I have read and agree to the Terms and Conditions and the Privacy notice.",
     "updatesLabel": "Send me occasional community updates. (Optional, you can stop any time.)",
     "transactionalNote": "We will always send messages about your own listings, requests and handovers.",
     "submit": "Join the community",
@@ -104,13 +104,23 @@
       "name": "Please tell us what to call you.",
       "locality": "Please choose your area.",
       "terms": "Please agree to the Terms and Conditions and the Privacy notice to continue.",
-      "save_failed": "We couldn't save your details. Please try again."
+      "save_failed": "We couldn't save your details. Please try again.",
+      "risk": "Please confirm that you understand this to continue."
     },
     "localityPlaceholder": "Choose your area",
     "saving": "Saving…",
     "readLegal": "Please read the {terms} and the {privacy} before you agree.",
     "termsLink": "Terms and Conditions",
-    "privacyLink": "Privacy notice"
+    "privacyLink": "Privacy notice",
+    "keyPointsTitle": "Before you join, please read",
+    "keyPoint1": "{appName} is free. We never charge a fee to list or receive anything.",
+    "keyPoint2": "Items are given free. Never pay anyone, and report anyone who asks for money.",
+    "keyPoint3": "{appName} only lists items and helps people find each other. Every exchange is between the two members.",
+    "keyPoint4": "Equipment is passed on as it is. Check it, and ask a doctor or therapist before using it. You use it at your own risk.",
+    "keyPoint5": "{appName} is not responsible for the quality or safety of items, for any harm or damage, now or later, or for how members behave.",
+    "keyPoint6": "Tell us if something goes wrong. We may remove listings and members, especially after repeated problems.",
+    "fullTerms": "Read the full Terms and Conditions here",
+    "riskLabel": "I understand that {appName} only lists items and connects people. Equipment is passed on as it is, I use it at my own risk, and {appName} is not responsible for any item, exchange or harm."
   },
   "account": {
     "title": "Your account",

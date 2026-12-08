@@ -7,6 +7,6 @@ export const operator = {
   contactEmail: null as string | null,     // separate EnableU email, planned
   contactPhone: null as string | null,     // separate EnableU SIM, planned
   grievanceOfficer: null as string | null, // name or role for privacy complaints
-  termsVersion: "2026-12-draft",           // must match app_settings.policy_version
+  termsVersion: "2026-12-draft-2",         // must match app_settings.policy_version
   termsUpdated: "2026-12-08",
 };
