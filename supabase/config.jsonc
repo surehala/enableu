@@ -186,11 +186,11 @@
     "enabled": true,
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
-    "site_url": "http://127.0.0.1:3000",
+    "site_url": "http://localhost:3000",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    "additional_redirect_urls": ["http://127.0.0.1:3000", "http://localhost:3100"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -227,18 +227,19 @@
     // },
 
     "rate_limit": {
+      // LOCAL TESTING VALUES. Production limits are set in the hosted project (see docs/deployment.md).
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      "email_sent": 30,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
-      "sms_sent": 30,
+      "sms_sent": 1000,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
       "anonymous_users": 30,
       // Number of sessions that can be refreshed in a 5 minute interval per IP address.
       "token_refresh": 150,
       // Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
-      "sign_in_sign_ups": 30,
+      "sign_in_sign_ups": 1000,
       // Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-      "token_verifications": 30,
+      "token_verifications": 1000,
       // Number of Web3 logins that can be made in a 5 minute interval per IP address.
       "web3": 30
     },
@@ -282,13 +283,14 @@
       //   "sender_name": "Admin"
       // },
 
-      // Uncomment to customize email template
-      // "template": {
-      //   "invite": {
-      //     "subject": "You have been invited",
-      //     "content_path": "./supabase/templates/invite.html"
-      //   }
-      // },
+      // EnableU signs people in with a 6-digit code, not a link (works on shared phones
+      // and when the email is opened on another device).
+      "template": {
+        "magic_link": {
+          "subject": "Your EnableU sign-in code",
+          "content_path": "./supabase/templates/sign-in-code.html"
+        }
+      },
 
       // Uncomment to customize notification email template
       // "notification": {
@@ -303,25 +305,36 @@
     "sms": {
       // Allow/disallow the phone provider. When false, users can't sign up or sign in with SMS.
       // To block new signups only, set enable_signup = false under [auth] instead.
-      "enabled": false,
+      // LOCAL ONLY: on, with fixed test codes below. Production uses the Send SMS hook
+      // with an Indian DLT-registered provider (see docs/setup.md).
+      "enabled": true,
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
-      "template": "Your code is {{ .Code }}",
+      "template": "{{ .Code }} is your EnableU sign-in code. Do not share it with anyone.",
       // Controls the minimum amount of time that must pass before sending another sms otp.
-      "max_frequency": "5s",
+      // Local tests sign in repeatedly; production should use 60s.
+      "max_frequency": "1s",
 
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
-      // "test_otp": {
-      //   "14152127777": "123456"
-      // },
+      // DEVELOPMENT FIXTURES: fictional numbers in a reserved test range, never real people.
+      "test_otp": {
+        "919000000001": "123456",
+        "919000000002": "123456",
+        "919000000003": "123456",
+        // Dev seed: test coordinator (admin) and two test members. See supabase/seed.sql.
+        "919000000009": "123456",
+        "919000000004": "123456",
+        "919000000005": "123456"
+      },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
+      // Local placeholder so phone sign-in can start; test numbers above never reach a provider.
       "twilio": {
-        "enabled": false,
-        "account_sid": "",
-        "message_service_sid": "",
+        "enabled": true,
+        "account_sid": "ACLOCALDEVELOPMENTONLY",
+        "message_service_sid": "MGLOCALDEVELOPMENTONLY",
         // DO NOT commit your Twilio auth token to git. Use environment variable substitution instead:
         "auth_token": "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
       }

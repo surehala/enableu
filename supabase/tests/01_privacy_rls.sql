@@ -24,7 +24,7 @@ select throws_ok($$ select * from public.need_requests $$, '42501', null, 'anon 
 select throws_ok($$ select * from public.exchanges $$, '42501', null, 'anon cannot read exchanges');
 select throws_ok($$ select * from public.consents $$, '42501', null, 'anon cannot read consents');
 select throws_ok($$ select * from public.audit_events $$, '42501', null, 'anon cannot read the audit log');
-select is((select count(*)::int from public.public_listing_cards), 0, 'drafts are not public');
+select is((select count(*)::int from public.public_listing_cards where listing_id = :'draft'), 0, 'drafts are not public');
 select lives_ok($$ select * from public.get_public_impact() $$, 'anon can read impact counters');
 select throws_ok($$ select public.submit_listing(gen_random_uuid()) $$, '42501', null, 'anon cannot call member functions');
 select hasnt_column('public', 'public_listing_cards', 'owner_id', 'public cards never include the owner');
@@ -59,7 +59,7 @@ select tests.as_owner();
 
 -- Admin
 select tests.as_user(:'admin');
-select is((select count(*)::int from public.need_requests), 1, 'admins can see requests for matching');
+select is((select count(*)::int from public.need_requests where requester_id = :'donor'), 1, 'admins can see requests for matching');
 select lives_ok($$ update public.feature_flags set enabled = false where key = 'resale' $$, 'admins can manage flags');
 select tests.as_owner();
 
