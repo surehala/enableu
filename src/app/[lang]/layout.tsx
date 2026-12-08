@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Noto_Sans, Noto_Sans_Kannada, Noto_Sans_Devanagari } from "next/font/google";
 import { locales } from "@/i18n/config";
+import { brand } from "@/config/brand";
 import { getMessages } from "@/i18n/dictionaries";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import "../globals.css";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { themeColor: "#115e59", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: brand.themeColor, width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -50,7 +51,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3">
             <Link href={`/${lang}`} className="inline-flex min-h-11 items-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
-              <img src="/brand/logo-b-sun-badge.svg" alt={t.common.homeLink} width={132} height={29} />
+              <img src={brand.logo.src} alt={t.common.homeLink} width={brand.logo.width} height={brand.logo.height} />
             </Link>
             <LanguageSwitcher current={lang} label={t.common.languageLabel} />
           </div>

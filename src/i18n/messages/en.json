@@ -5,10 +5,10 @@
   },
   "common": {
     "skipToContent": "Skip to main content",
-    "siteName": "EnableU",
+    "siteName": "{appName}",
     "tagline": "Helping people. Enabling possibilities.",
     "languageLabel": "Language",
-    "homeLink": "EnableU home",
+    "homeLink": "{appName} home",
     "previewBanner": "Preview version. Not open to the public yet.",
     "errorSummaryTitle": "Please check the following"
   },
@@ -38,18 +38,18 @@
     "impactPeople": "{count} people helped",
     "impactNote": "These numbers count only handovers that both people have confirmed.",
     "safetyTitle": "Safety first",
-    "safetyBody": "EnableU connects people and equipment. It does not prescribe medical devices or guarantee that an item is clinically suitable. Some items need a qualified review before they can be handed over.",
-    "neverPay": "EnableU is free. Nobody should ever ask you for money, a deposit or a fee."
+    "safetyBody": "{appName} connects people and equipment. It does not prescribe medical devices or guarantee that an item is clinically suitable. Some items need a qualified review before they can be handed over.",
+    "neverPay": "{appName} is free. Nobody should ever ask you for money, a deposit or a fee."
   },
   "footer": {
-    "rights": "EnableU. People Helping People.",
+    "rights": "{appName}. People Helping People.",
     "privacy": "Privacy",
     "terms": "Terms",
     "accessibility": "Accessibility",
     "contact": "Contact"
   },
   "auth": {
-    "signInTitle": "Sign in or join EnableU",
+    "signInTitle": "Sign in or join {appName}",
     "signInIntro": "We'll send you a 6-digit code. No password needed. Joining is free.",
     "methodLegend": "How should we send your code?",
     "methodPhone": "By SMS to my mobile",
@@ -81,7 +81,7 @@
     "resent": "A new code is on its way."
   },
   "welcome": {
-    "title": "Welcome to the EnableU Circle",
+    "title": "Welcome to the {appName} Circle",
     "intro": "A few details help us show you nearby equipment. We never ask about diagnosis or disability.",
     "nameLabel": "What should we call you?",
     "nameHint": "A first name or nickname is fine. Others see it only when you agree to a handover.",
