@@ -305,7 +305,7 @@ begin
   select item_id into v_item from public.listings where id = v.listing_id;
   v_pathway := public.effective_pathway((select category_id from public.items where id = v_item));
   if v_pathway = 'REVIEW_REQUIRED' and not exists (
-    select 1 from public.inspections where item_id = v_item and outcome = 'passed'
+    select 1 from public.inspections where item_id = v_item and outcome = 'pass'
   ) then raise exception 'review_required'; end if;
   if not (coalesce(p_checklist_done, false) or v.checklist_done) then
     raise exception 'invalid_input: safety checklist must be completed';
@@ -340,6 +340,60 @@ begin
   if not found then raise exception 'invalid_state'; end if;
   update public.listings set status = 'available' where id = v.listing_id and status = 'reserved';
   update public.need_requests set status = 'open' where id = v.request_id and status = 'matched';
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- Matching: a coordinator owns both sides of held records, so "same person"
+-- means same owner AND same held contact.
+-- ---------------------------------------------------------------------------
+create or replace function public.refresh_matches_for_listing(p_listing_id uuid)
+returns integer language plpgsql security definer set search_path = ''
+as $$
+declare v_count integer := 0; r record;
+begin
+  for r in
+    select nr.id as request_id
+    from public.listings l
+    join public.items i on i.id = l.item_id
+    join public.need_requests nr on nr.category_id = i.category_id
+    where l.id = p_listing_id and l.status = 'available'
+      and nr.status in ('open', 'matched') and not (nr.requester_id = l.owner_id and nr.assisted_contact_id is not distinct from l.assisted_contact_id)
+      and public.effective_pathway(i.category_id) <> 'REFERRAL_ONLY'
+  loop
+    insert into public.matches (listing_id, request_id, score, reasons)
+    select p_listing_id, r.request_id, s.score, s.reasons from public._match_score(p_listing_id, r.request_id) s
+    on conflict (listing_id, request_id) do nothing;
+    if found then
+      v_count := v_count + 1;
+      update public.need_requests set status = 'matched' where id = r.request_id and status = 'open';
+    end if;
+  end loop;
+  return v_count;
+end $$;
+
+create or replace function public.refresh_matches_for_request(p_request_id uuid)
+returns integer language plpgsql security definer set search_path = ''
+as $$
+declare v_count integer := 0; r record;
+begin
+  for r in
+    select l.id as listing_id
+    from public.need_requests nr
+    join public.items i on i.category_id = nr.category_id
+    join public.listings l on l.item_id = i.id
+    where nr.id = p_request_id and nr.status in ('open', 'matched')
+      and l.status = 'available' and not (l.owner_id = nr.requester_id and l.assisted_contact_id is not distinct from nr.assisted_contact_id)
+      and public.effective_pathway(i.category_id) <> 'REFERRAL_ONLY'
+  loop
+    insert into public.matches (listing_id, request_id, score, reasons)
+    select r.listing_id, p_request_id, s.score, s.reasons from public._match_score(r.listing_id, p_request_id) s
+    on conflict (listing_id, request_id) do nothing;
+    if found then v_count := v_count + 1; end if;
+  end loop;
+  if v_count > 0 then
+    update public.need_requests set status = 'matched' where id = p_request_id and status = 'open';
+  end if;
+  return v_count;
 end $$;
 
 -- ---------------------------------------------------------------------------
