@@ -11,7 +11,7 @@ const CONSENT_STATEMENT =
   "EnableU is a free, volunteer-run community. With your permission we will keep your first name, " +
   "phone number and area so a coordinator can arrange giving or receiving equipment for you. We will not " +
   "publish your name or number. We only share your number with the other person if you both agree. " +
-  "You can ask us to remove your details at any time.";
+  "You can ask us to remove your details at any time. The full terms and privacy notice are available if you would like them.";
 
 type Contact = {
   id: string; display_name: string; phone_e164: string | null; alt_contact_note: string | null;
@@ -74,6 +74,13 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
               <legend className="px-1 font-semibold">Consent</legend>
               <p className="text-sm">Read this to them:</p>
               <blockquote className="mt-1 border-l-4 border-amber pl-3 text-sm">{CONSENT_STATEMENT}</blockquote>
+              <p className="mt-2 text-sm">
+                If they want the details, the full{" "}
+                <a href="/en/terms" target="_blank" rel="noopener" className="font-semibold text-primary underline underline-offset-4">Terms and Conditions<span className="sr-only"> (opens in a new tab)</span></a>{" "}
+                and{" "}
+                <a href="/en/privacy" target="_blank" rel="noopener" className="font-semibold text-primary underline underline-offset-4">Privacy notice<span className="sr-only"> (opens in a new tab)</span></a>{" "}
+                can be read to them or sent by WhatsApp.
+              </p>
               <label className="mt-3 block text-sm font-semibold" htmlFor="consent_method">How did they agree?</label>
               <select id="consent_method" name="consent_method" className={input}>
                 <option value="phone_call">On a phone call</option><option value="in_person">In person</option>

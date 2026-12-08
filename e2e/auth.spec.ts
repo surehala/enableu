@@ -37,7 +37,7 @@ test.describe("sign-up with a phone code", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page).toHaveURL(/\/en\/welcome/);
     // After a client-side navigation the page title streams in; wait for it before auditing.
-    await expect(page).toHaveTitle(/Welcome to the EnableU Circle/);
+    await expect(page).toHaveTitle(/Welcome to the EnableU community/);
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
 
     // Terms are required; updates are optional and start unticked.
@@ -45,9 +45,9 @@ test.describe("sign-up with a phone code", () => {
     await page.getByLabel("Your area in Bengaluru").selectOption({ label: "Jayanagar" });
     await expect(page.getByLabel(/community updates/)).not.toBeChecked();
     await page.getByRole("button", { name: "Join the community" }).click();
-    await expect(page.getByRole("main").getByRole("alert")).toContainText("Please agree to the Terms");
+    await expect(page.getByRole("main").getByRole("alert")).toContainText("Please agree to the Terms and Conditions");
 
-    await page.getByLabel(/I agree to the Terms/).check();
+    await page.getByLabel(/I agree to the Terms and Conditions/).check();
     await page.getByLabel("Share equipment I no longer use").check();
     await page.getByRole("button", { name: "Join the community" }).click();
     await expect(page).toHaveURL(/\/en\/account$/);

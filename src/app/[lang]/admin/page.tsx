@@ -25,6 +25,8 @@ export default function AdminHome() {
 async function Body() {
   await requireStaff();
   const db = await createSupabaseServerClient();
+  // Fallback for the daily job: erase details of people who withdrew over 90 days ago.
+  await db.rpc("erase_withdrawn_contacts");
   const [{ data: d }, { data: split }] = await Promise.all([
     db.rpc("get_admin_dashboard").single<Dashboard>(),
     db.rpc("get_admin_impact_split").single<{ via_app: number; via_coordinator: number }>(),

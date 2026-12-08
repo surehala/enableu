@@ -10,7 +10,8 @@
     "languageLabel": "Language",
     "homeLink": "{appName} home",
     "previewBanner": "Preview version. Not open to the public yet.",
-    "errorSummaryTitle": "Please check the following"
+    "errorSummaryTitle": "Please check the following",
+    "opensNewTab": "(opens in a new tab)"
   },
   "nav": {
     "findEquipment": "Find equipment",
@@ -81,7 +82,7 @@
     "resent": "A new code is on its way."
   },
   "welcome": {
-    "title": "Welcome to the {appName} Circle",
+    "title": "Welcome to the {appName} community",
     "intro": "A few details help us show you nearby equipment. We never ask about diagnosis or disability.",
     "nameLabel": "What should we call you?",
     "nameHint": "A first name or nickname is fine. Others see it only when you agree to a handover.",
@@ -94,23 +95,32 @@
     "roleCaregiver": "Find equipment for someone I care for",
     "roleVolunteer": "Volunteer or help others",
     "roleProfessional": "I'm a therapist or professional",
-    "termsLabel": "I agree to the Terms and Privacy notice.",
+    "termsLabel": "I agree to the Terms and Conditions and the Privacy notice.",
     "updatesLabel": "Send me occasional community updates. (Optional, you can stop any time.)",
     "transactionalNote": "We will always send messages about your own listings, requests and handovers.",
     "submit": "Join the community",
     "errors": {
       "name": "Please tell us what to call you.",
       "locality": "Please choose your area.",
-      "terms": "Please agree to the Terms and Privacy notice to continue.",
+      "terms": "Please agree to the Terms and Conditions and the Privacy notice to continue.",
       "save_failed": "We couldn't save your details. Please try again."
     },
     "localityPlaceholder": "Choose your area",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "readLegal": "Please read the {terms} and the {privacy} before you agree.",
+    "termsLink": "Terms and Conditions",
+    "privacyLink": "Privacy notice"
   },
   "account": {
     "title": "Your account",
     "greeting": "Hello, {name}.",
     "comingSoon": "Your listings and requests will appear here soon.",
     "adminLink": "Open the coordinator console"
+  },
+  "legal": {
+    "draftBanner": "Draft for review. This page has not yet been checked by a lawyer and may change before {appName} opens to the public.",
+    "englishOnly": "This page is only in English for now.",
+    "lastUpdated": "Last updated {date}",
+    "contents": "On this page"
   }
 }

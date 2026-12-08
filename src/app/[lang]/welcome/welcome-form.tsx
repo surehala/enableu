@@ -7,7 +7,7 @@ import { completeProfile } from "./actions";
 export type WelcomeCopy = {
   nameLabel: string; nameHint: string; localityLabel: string; localityHint: string; localityPlaceholder: string;
   languageLabel: string; participationLegend: string; roles: Record<string, string>;
-  termsLabel: string; updatesLabel: string; transactionalNote: string; submit: string; saving: string; errorTitle: string;
+  termsLabel: string; updatesLabel: string; readLegal: string; termsLink: string; privacyLink: string; opensNewTab: string; transactionalNote: string; submit: string; saving: string; errorTitle: string;
 };
 
 export function WelcomeForm({ lang, next, localities, languages, copy }: {
@@ -61,6 +61,17 @@ export function WelcomeForm({ lang, next, localities, languages, copy }: {
         </div>
       </fieldset>
       <div className="mb-5 rounded-card bg-raised p-4">
+        <p className="mb-3">
+          {copy.readLegal.split(/(\{terms\}|\{privacy\})/).map((part, i) =>
+            part === "{terms}" || part === "{privacy}" ? (
+              <a key={i} href={`/${lang}/${part === "{terms}" ? "terms" : "privacy"}`} target="_blank" rel="noopener"
+                className="font-semibold text-primary underline underline-offset-4">
+                {part === "{terms}" ? copy.termsLink : copy.privacyLink}
+                <span className="sr-only"> {copy.opensNewTab}</span>
+              </a>
+            ) : <span key={i}>{part}</span>,
+          )}
+        </p>
         {state.errors?.terms && <p id="terms-error" className="mb-2 font-semibold text-danger">{state.errors.terms}</p>}
         <label className="flex min-h-11 items-start gap-3">
           <input id="terms" type="checkbox" name="terms" defaultChecked={v.terms === "on"} required

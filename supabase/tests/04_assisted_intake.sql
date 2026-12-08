@@ -1,7 +1,7 @@
 -- Coordinator-held records, coordinated handovers, impact split and console guards.
 begin;
 \ir helpers/setup.psql
-select plan(28);
+select plan(31);
 
 select tests.new_user('Coordinator', '+919000000041') as coord \gset
 select tests.new_user('Member', '+919000000042') as member \gset
@@ -72,6 +72,15 @@ select public.withdraw_assisted_contact(:'giver');
 select is((select status::text from public.listings where id = :'second'), 'withdrawn', 'open listing withdrawn with consent');
 select throws_ok($$ select public.create_assisted_listing('$$ || :'giver' || $$', tests.cat('daily-living'), 'Another item', null, 'good', null, '{}', true) $$,
   'P0001', 'consent_withdrawn', 'no new records after withdrawal');
+
+-- Erasure after the retention period (decided 8 Dec 2026).
+select is(public.erase_withdrawn_contacts(), 0, 'nothing erased before 90 days');
+select tests.as_owner();
+update public.assisted_contacts set consent_withdrawn_at = now() - interval '91 days' where id = :'giver';
+select tests.as_user(:'coord');
+select is(public.erase_withdrawn_contacts(), 1, 'erased after 90 days');
+select is((select display_name || '|' || coalesce(phone_e164, 'none') from public.assisted_contacts where id = :'giver'),
+  'Erased|none', 'name and phone are gone');
 
 -- Dashboard read model works for staff and is refused for members.
 select is((select planned_coordinated from public.get_admin_dashboard()), 0, 'dashboard loads for staff');

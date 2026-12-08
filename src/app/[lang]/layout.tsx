@@ -62,6 +62,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <footer className="border-t border-line-soft bg-raised">
           <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-ink-soft">
             <p>{t.footer.rights}</p>
+            <ul className="mt-2 flex flex-wrap gap-x-4">
+              <li><Link href={`/${lang}/terms`} className="inline-flex min-h-11 items-center underline underline-offset-4">{t.footer.terms}</Link></li>
+              <li><Link href={`/${lang}/privacy`} className="inline-flex min-h-11 items-center underline underline-offset-4">{t.footer.privacy}</Link></li>
+            </ul>
           </div>
         </footer>
       </body>

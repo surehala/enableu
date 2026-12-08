@@ -40,7 +40,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
           You can always make a category stricter. Making one Direct needs the name of the qualified advisor who approved it.
           A category with no pathway is treated as review required.
         </p>
-        <div className="mt-3 overflow-x-auto">
+        <div className="relative mt-3 overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead><tr className="border-b-2 border-line text-sm"><th className="p-2">Category</th><th className="p-2">Now</th><th className="p-2">Signed off by</th><th className="p-2">Change to</th></tr></thead>
             <tbody>

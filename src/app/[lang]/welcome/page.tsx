@@ -55,6 +55,7 @@ async function WelcomeBody({ lang, searchParams }: { lang: string; searchParams:
             volunteer: t.welcome.roleVolunteer, professional: t.welcome.roleProfessional,
           },
           termsLabel: t.welcome.termsLabel, updatesLabel: t.welcome.updatesLabel,
+          readLegal: t.welcome.readLegal, termsLink: t.welcome.termsLink, privacyLink: t.welcome.privacyLink, opensNewTab: t.common.opensNewTab,
           transactionalNote: t.welcome.transactionalNote, submit: t.welcome.submit, saving: t.welcome.saving,
           errorTitle: t.common.errorSummaryTitle,
         }}

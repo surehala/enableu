@@ -10,6 +10,9 @@
     "welcome.termsLabel",
     "welcome.updatesLabel",
     "welcome.transactionalNote",
-    "welcome.intro"
+    "welcome.intro",
+    "welcome.readLegal",
+    "legal.draftBanner",
+    "legal.englishOnly"
   ]
 }
