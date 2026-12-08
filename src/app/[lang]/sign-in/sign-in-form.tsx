@@ -26,7 +26,7 @@ export function SignInForm({ lang, next, phoneEnabled, copy }: {
         {!phoneEnabled && <p className="mt-1 text-sm text-ink-soft">{copy.phoneUnavailable}</p>}
         <div className="mt-2 flex flex-col gap-2">
           {(["phone", "email"] as const).map((m) => (
-            <label key={m} className="flex min-h-11 items-center gap-3 rounded-control border-2 border-line-soft bg-raised px-3 has-checked:border-primary">
+            <label key={m} className="option">
               <input
                 type="radio"
                 name="method"
@@ -47,7 +47,7 @@ export function SignInForm({ lang, next, phoneEnabled, copy }: {
         <Field id="phone" label={copy.phoneLabel} hint={copy.phoneHint} error={state.errors?.phone}>
           {(describedBy, invalid) => (
             <div className="flex items-stretch gap-2">
-              <span aria-hidden="true" className="inline-flex items-center rounded-control border-2 border-line-soft px-3 text-lg">+91</span>
+              <span aria-hidden="true" className="inline-flex items-center rounded-control border-2 border-line-soft bg-ceramic px-3 text-lg">+91</span>
               <input
                 id="phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
                 defaultValue={state.values?.phone} aria-describedby={describedBy} aria-invalid={invalid || undefined}

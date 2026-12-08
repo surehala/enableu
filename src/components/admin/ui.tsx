@@ -9,7 +9,7 @@ export function Banner({ searchParams }: { searchParams: Record<string, string |
 }
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-card border border-line-soft bg-raised p-4 ${className}`}>{children}</section>;
+  return <section className={`card p-4 sm:p-5 ${className}`}>{children}</section>;
 }
 
 export function Pathway({ value }: { value: string }) {
@@ -19,10 +19,10 @@ export function Pathway({ value }: { value: string }) {
   return <span className={`inline-block rounded-full px-2 py-0.5 text-sm font-semibold ${style}`}>{label}</span>;
 }
 
-export const btn = "inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 font-semibold text-white hover:bg-primary-strong";
-export const btnOutline = "inline-flex min-h-11 items-center justify-center rounded-control border-2 border-primary px-4 font-semibold text-primary";
-export const btnDanger = "inline-flex min-h-11 items-center justify-center rounded-control border-2 border-danger px-4 font-semibold text-danger";
-export const input = "block min-h-11 w-full rounded-control border-2 border-line bg-raised px-3";
+export const btn = "btn btn-sm";
+export const btnOutline = "btn-outline btn-sm";
+export const btnDanger = "btn-danger btn-sm";
+export const input = "block min-h-11 w-full rounded-control border-2 border-line bg-raised px-3 focus:border-primary";
 export const label = "block text-sm font-semibold";
 
 export function hoursSince(iso: string | null): number {

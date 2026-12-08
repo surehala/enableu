@@ -19,13 +19,13 @@ export async function LegalPage({ lang, title, sections }: { lang: string; title
   const updated = new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeZone: "Asia/Kolkata" }).format(new Date(`${operator.termsUpdated}T12:00:00+05:30`));
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
-      <p role="note" className="mb-6 rounded-card border-l-4 border-amber bg-sun-soft p-4">{t.legal.draftBanner}</p>
-      {lang !== "en" && <p className="mb-6 rounded-card bg-raised p-4">{t.legal.englishOnly}</p>}
+      <p role="note" className="card mb-6 border-l-[6px] border-sun p-4">{t.legal.draftBanner}</p>
+      {lang !== "en" && <p className="card mb-6 p-4">{t.legal.englishOnly}</p>}
       {/* The text below is English, so it is marked as such for screen readers (WCAG 3.1.2). */}
       <article lang="en">
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{title}</h1>
         <p className="mt-2 text-ink-soft">{format(t.legal.lastUpdated, { date: updated })} · version {operator.termsVersion}</p>
-        <nav aria-label={t.legal.contents} className="mt-6 rounded-card bg-raised p-4">
+        <nav aria-label={t.legal.contents} className="card mt-6 p-4">
           <ul className="grid gap-1 sm:grid-cols-2">
             {sections.map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="inline-flex min-h-11 items-center text-primary underline underline-offset-4">{fill(s.heading)}</a></li>

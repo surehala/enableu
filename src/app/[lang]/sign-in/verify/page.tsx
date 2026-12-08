@@ -37,7 +37,7 @@ async function VerifyBody({ lang }: { lang: string }) {
   return (
     <>
       <p className="mt-3 text-lg">{format(t.auth.verifySentTo, { target: maskTarget(pending) })}</p>
-      <div className="mt-6">
+      <div className="card mt-6 p-5 sm:p-6">
         <VerifyForm
           lang={lang}
           copy={{

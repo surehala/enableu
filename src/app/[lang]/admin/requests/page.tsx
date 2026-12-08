@@ -67,7 +67,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                   const done = side === "donor" ? h.donor_confirmed_at : h.recipient_confirmed_at;
                   const how = side === "donor" ? h.donor_confirmation : h.recipient_confirmation;
                   return (
-                    <div key={side} className="rounded-control border border-line-soft p-3">
+                    <div key={side} className="rounded-card border border-line-soft bg-surface p-3">
                       <p className="font-semibold">{side === "donor" ? "Giver" : "Receiver"}: {done ? `confirmed (${how?.replace("_", " ")})` : "not yet confirmed"}</p>
                       {!done && (
                         <form action={confirmHandover} className="mt-2 grid gap-2">
@@ -120,7 +120,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                 ) : (
                   <ul className="mt-3 grid gap-3">
                     {suggestions.map((m) => (
-                      <li key={m.listing!.id} className="rounded-control border border-line-soft p-3">
+                      <li key={m.listing!.id} className="rounded-card border border-line-soft bg-surface p-3">
                         <p className="font-semibold">{m.listing!.item?.title} <span className="font-normal text-ink-soft">({m.listing!.item?.condition.replace("_", " ")}, {m.listing!.locality?.name_en})</span></p>
                         <p className="text-sm text-ink-soft">Why: same category, {DISTANCE[m.reasons.distance]}{m.reasons.age_band_fits ? ", suits the age range" : ""}</p>
                         {(r.assisted_contact_id || m.listing!.assisted_contact_id) ? (

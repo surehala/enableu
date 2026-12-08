@@ -40,7 +40,7 @@ async function WelcomeBody({ lang, searchParams }: { lang: string; searchParams:
   const localities = (rows ?? []).map((r) => ({ id: r.id as number, name: (r[nameKey] as string | null) ?? r.name_en }));
 
   return (
-    <div className="mt-6">
+    <div className="card mt-6 p-5 sm:p-6">
       <WelcomeForm
         lang={lang}
         next={next}

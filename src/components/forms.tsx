@@ -19,7 +19,7 @@ export function SubmitButton({ children, pendingLabel }: { children: ReactNode; 
     <button
       type="submit"
       aria-disabled={pending}
-      className="inline-flex min-h-12 w-full items-center justify-center rounded-control bg-primary px-6 font-semibold text-white hover:bg-primary-strong aria-disabled:opacity-70 sm:w-auto"
+      className="btn w-full aria-disabled:opacity-70 sm:w-auto"
       onClick={(e) => {
         if (pending) e.preventDefault();
       }}
@@ -47,7 +47,7 @@ export function ErrorSummary({ state, title }: { state: FormState; title: string
       ref={ref}
       tabIndex={-1}
       role="alert"
-      className="mb-6 rounded-card border-2 border-danger bg-raised p-4"
+      className="card mb-6 border-l-4 border-danger p-4"
     >
       <h2 className="font-bold text-danger">{title}</h2>
       <ul className="mt-2 list-disc pl-5">
@@ -95,4 +95,4 @@ export function Field({ id, label, hint, error, children }: FieldProps) {
 }
 
 export const inputClass =
-  "block min-h-12 w-full rounded-control border-2 border-line bg-raised px-3 text-lg aria-invalid:border-danger";
+  "block min-h-12 w-full rounded-control border-2 border-line bg-raised px-3 text-lg focus:border-primary aria-invalid:border-danger aria-invalid:bg-[#fdf3f2]";

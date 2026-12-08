@@ -24,7 +24,7 @@ export default async function AdminLayout({ children, params }: LayoutProps<"/[l
         <ul className="flex flex-wrap gap-2">
           {NAV.map(([href, label]) => (
             <li key={href}>
-              <Link href={`/en/admin${href}`} className="inline-flex min-h-11 items-center rounded-control border-2 border-line-soft bg-raised px-3 font-semibold hover:border-primary">
+              <Link href={`/en/admin${href}`} className="inline-flex min-h-11 items-center rounded-full border-2 border-line-soft bg-raised px-4 font-semibold hover:border-primary aria-[current=page]:border-primary aria-[current=page]:bg-mint">
                 {label}
               </Link>
             </li>

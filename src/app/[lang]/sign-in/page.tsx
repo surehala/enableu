@@ -36,7 +36,7 @@ async function SignInBody({ lang, searchParams }: { lang: string; searchParams: 
   if (await getCurrentUser()) redirect(next);
   const phoneEnabled = await phoneSignInEnabled();
   return (
-    <div className="mt-6">
+    <div className="card mt-6 p-5 sm:p-6">
       {sp.expired === "1" && <p role="status" className="mb-4 rounded-card bg-sun-soft p-4">{t.auth.errors.expired}</p>}
       <SignInForm
         lang={lang}

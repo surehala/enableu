@@ -50,7 +50,7 @@ async function Body() {
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((t) => (
           <li key={t.label}>
-            <Link href={t.href} className={`block h-full rounded-card border-2 bg-raised p-4 hover:border-primary ${t.warn ? "border-amber" : "border-line-soft"}`}>
+            <Link href={t.href} className={`card block h-full border-2 p-4 hover:border-primary ${t.warn ? "border-amber" : "border-transparent"}`}>
               <span className="block text-sm font-semibold text-ink-soft">{t.label}</span>
               <span className="mt-1 block text-3xl font-bold">{t.value}</span>
               <span className={`mt-1 block text-sm ${t.warn ? "font-semibold text-amber" : "text-ink-soft"}`}>{t.note}</span>

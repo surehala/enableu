@@ -6,7 +6,9 @@ export const brand = {
   name: "EnableU",
   shortName: "EnableU",
   logo: { src: "/brand/logo-b-sun-badge.svg", width: 132, height: 29 },
+  // Version for the deep-green footer (light lettering).
+  logoOnDark: { src: "/brand/logo-on-dark.svg", width: 132, height: 29 },
   icon: "/brand/logo-b-sun-badge.svg",
-  themeColor: "#115e59",
-  backgroundColor: "#fffbf2",
+  themeColor: "#173b35",
+  backgroundColor: "#f4f1ea",
 } as const;

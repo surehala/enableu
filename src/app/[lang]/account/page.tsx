@@ -36,13 +36,13 @@ async function AccountBody({ lang }: { lang: string }) {
       <p className="mt-2 text-ink-soft">{t.account.comingSoon}</p>
       {staff && (
         <p className="mt-6">
-          <Link href="/en/admin" className="inline-flex min-h-12 items-center rounded-control bg-primary px-6 font-semibold text-white hover:bg-primary-strong">
+          <Link href="/en/admin" className="btn">
             {t.account.adminLink}
           </Link>
         </p>
       )}
       <form action={signOut.bind(null, lang)} className="mt-8">
-        <button type="submit" className="inline-flex min-h-12 items-center rounded-control border-2 border-primary px-6 font-semibold text-primary">
+        <button type="submit" className="btn-outline">
           {t.auth.signOut}
         </button>
       </form>

@@ -62,7 +62,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                 {r.item?.defects && <p className="mt-1"><strong>Known defects:</strong> {r.item.defects}</p>}
 
                 {pathway === "REVIEW_REQUIRED" && (
-                  <details className="mt-3 rounded-control border border-line-soft p-3">
+                  <details className="mt-3 rounded-card border border-line-soft bg-surface p-3">
                     <summary className="min-h-11 cursor-pointer font-semibold">
                       Inspection: {passed ? "passed" : "not yet recorded"}
                     </summary>

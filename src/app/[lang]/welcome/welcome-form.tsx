@@ -42,7 +42,7 @@ export function WelcomeForm({ lang, next, localities, languages, copy }: {
         <legend className="font-semibold">{copy.languageLabel}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {languages.map((l) => (
-            <label key={l.code} lang={l.code} className="flex min-h-11 items-center gap-2 rounded-control border-2 border-line-soft bg-raised px-3 has-checked:border-primary">
+            <label key={l.code} lang={l.code} className="option">
               <input type="radio" name="language" value={l.code} defaultChecked={(v.language ?? lang) === l.code} className="size-5 accent-primary" />
               {l.name}
             </label>
@@ -53,14 +53,14 @@ export function WelcomeForm({ lang, next, localities, languages, copy }: {
         <legend className="font-semibold">{copy.participationLegend}</legend>
         <div className="mt-2 flex flex-col gap-2">
           {Object.entries(copy.roles).map(([role, label]) => (
-            <label key={role} className="flex min-h-11 items-center gap-3 rounded-control border-2 border-line-soft bg-raised px-3 has-checked:border-primary">
+            <label key={role} className="option">
               <input type="checkbox" name="roles" value={role} defaultChecked={roles.has(role)} className="size-5 accent-primary" />
               {label}
             </label>
           ))}
         </div>
       </fieldset>
-      <div className="mb-5 rounded-card bg-raised p-4">
+      <div className="mb-5 rounded-card bg-ceramic p-4">
         <p className="mb-3">
           {copy.readLegal.split(/(\{terms\}|\{privacy\})/).map((part, i) =>
             part === "{terms}" || part === "{privacy}" ? (

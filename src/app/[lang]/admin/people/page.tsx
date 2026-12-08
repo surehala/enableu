@@ -70,7 +70,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
               <select id="language" name="language" className={input}>
                 <option value="kn">Kannada</option><option value="en">English</option><option value="hi">Hindi</option>
               </select></div>
-            <fieldset className="rounded-control border-2 border-amber bg-sun-soft p-3">
+            <fieldset className="rounded-card border-2 border-amber bg-sun-soft p-3">
               <legend className="px-1 font-semibold">Consent</legend>
               <p className="text-sm">Read this to them:</p>
               <blockquote className="mt-1 border-l-4 border-amber pl-3 text-sm">{CONSENT_STATEMENT}</blockquote>
@@ -125,7 +125,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                   )}
                   {active && (
                     <div className="mt-3 grid gap-2">
-                      <details className="rounded-control border border-line-soft p-3">
+                      <details className="rounded-card border border-line-soft bg-surface p-3">
                         <summary className="min-h-11 cursor-pointer font-semibold">Add an item they are giving</summary>
                         <form action={createHeldListing} className="mt-3 grid gap-3">
                           <input type="hidden" name="contact_id" value={c.id} />
@@ -148,7 +148,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                           <div><button className={btnOutline}>Add item for review</button></div>
                         </form>
                       </details>
-                      <details className="rounded-control border border-line-soft p-3">
+                      <details className="rounded-card border border-line-soft bg-surface p-3">
                         <summary className="min-h-11 cursor-pointer font-semibold">Add something they need</summary>
                         <form action={createHeldRequest} className="mt-3 grid gap-3">
                           <input type="hidden" name="contact_id" value={c.id} />
@@ -175,7 +175,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                           <div><button className={btnOutline}>Add request</button></div>
                         </form>
                       </details>
-                      <details className="rounded-control border border-line-soft p-3">
+                      <details className="rounded-card border border-line-soft bg-surface p-3">
                         <summary className="min-h-11 cursor-pointer font-semibold text-danger">They asked to be removed</summary>
                         <form action={withdrawContact} className="mt-3 grid gap-3">
                           <input type="hidden" name="contact_id" value={c.id} />
