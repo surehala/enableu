@@ -19,3 +19,17 @@ Do not deploy to production, invite real members, send messages, or switch on
 - Accessibility: automated checks pass and a manual screen reader test is done.
 
 Then set `NEXT_PUBLIC_APP_ENV=production`, `NEXT_PUBLIC_ALLOW_INDEXING=true`, and the `public_launch` flag.
+
+## Auth limits on the hosted project
+
+`supabase/config.jsonc` uses relaxed limits so local tests can sign in many times.
+Set these in the hosted Supabase project instead (Authentication > Rate limits):
+
+| Setting | Hosted value |
+| --- | --- |
+| SMS resend interval | 60 seconds |
+| SMS sent per hour | 30 (raise only with the SMS provider's spending cap in place) |
+| Sign-ins and sign-ups per 5 minutes per IP | 30 |
+| Code verifications per 5 minutes per IP | 30 |
+
+Never copy the local `test_otp` numbers to a hosted project.

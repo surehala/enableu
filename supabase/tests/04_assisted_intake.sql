@@ -1,7 +1,7 @@
 -- Coordinator-held records, coordinated handovers, impact split and console guards.
 begin;
 \ir helpers/setup.psql
-select plan(26);
+select plan(28);
 
 select tests.new_user('Coordinator', '+919000000041') as coord \gset
 select tests.new_user('Member', '+919000000042') as member \gset
@@ -72,6 +72,14 @@ select public.withdraw_assisted_contact(:'giver');
 select is((select status::text from public.listings where id = :'second'), 'withdrawn', 'open listing withdrawn with consent');
 select throws_ok($$ select public.create_assisted_listing('$$ || :'giver' || $$', tests.cat('daily-living'), 'Another item', null, 'good', null, '{}', true) $$,
   'P0001', 'consent_withdrawn', 'no new records after withdrawal');
+
+-- Dashboard read model works for staff and is refused for members.
+select is((select planned_coordinated from public.get_admin_dashboard()), 0, 'dashboard loads for staff');
+select tests.as_owner();
+select tests.as_user(:'member');
+select throws_ok($$ select * from public.get_admin_dashboard() $$, 'P0001', 'forbidden', 'members cannot read the dashboard');
+select tests.as_owner();
+select tests.as_user(:'coord');
 
 -- Console guards: locked switches and loosening a pathway.
 select throws_ok($$ update public.feature_flags set enabled = true where key = 'payments' $$,

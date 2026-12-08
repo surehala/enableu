@@ -227,18 +227,19 @@
     // },
 
     "rate_limit": {
+      // LOCAL TESTING VALUES. Production limits are set in the hosted project (see docs/deployment.md).
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
       "email_sent": 30,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
-      "sms_sent": 30,
+      "sms_sent": 1000,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
       "anonymous_users": 30,
       // Number of sessions that can be refreshed in a 5 minute interval per IP address.
       "token_refresh": 150,
       // Number of sign up and sign-in requests that can be made in a 5 minute interval per IP address (excludes anonymous users).
-      "sign_in_sign_ups": 30,
+      "sign_in_sign_ups": 1000,
       // Number of OTP / Magic link verifications that can be made in a 5 minute interval per IP address.
-      "token_verifications": 30,
+      "token_verifications": 1000,
       // Number of Web3 logins that can be made in a 5 minute interval per IP address.
       "web3": 30
     },
@@ -312,7 +313,8 @@
       // Template for sending OTP to users
       "template": "{{ .Code }} is your EnableU sign-in code. Do not share it with anyone.",
       // Controls the minimum amount of time that must pass before sending another sms otp.
-      "max_frequency": "60s",
+      // Local tests sign in repeatedly; production should use 60s.
+      "max_frequency": "1s",
 
       // Use pre-defined map of phone number to OTP for testing.
       // Keys are the phone number with country code and without the + prefix.
@@ -320,7 +322,11 @@
       "test_otp": {
         "919000000001": "123456",
         "919000000002": "123456",
-        "919000000003": "123456"
+        "919000000003": "123456",
+        // Dev seed: test coordinator (admin) and two test members. See supabase/seed.sql.
+        "919000000009": "123456",
+        "919000000004": "123456",
+        "919000000005": "123456"
       },
 
       // Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.

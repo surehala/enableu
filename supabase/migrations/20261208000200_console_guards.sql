@@ -63,6 +63,7 @@ returns table (
 )
 language plpgsql stable security definer set search_path = ''
 as $$
+#variable_conflict use_column
 declare v_promise integer := public.setting_int('review_promise_hours', 72);
 begin
   if not public.is_staff() then raise exception 'forbidden'; end if;
