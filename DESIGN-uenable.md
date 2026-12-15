@@ -1,6 +1,6 @@
-# Uenable Design System — V1.0
+# Uenable Design System — V1.1
 
-**Status:** Approved creative direction; implementation specification · 15 December 2026  
+**Status:** Approved creative direction; implementation specification · V1.0 15 December 2026, V1.1 15 December 2026 (founder quotes, hero decision)  
 **Scope:** Mobile-first responsive web application / PWA · Light theme · Free assistive-equipment sharing and donations  
 **Audience:** Claude, product designers, frontend engineers and QA  
 **Brand display:** `uenable` wordmark asset; use `Uenable` in running text.
@@ -155,6 +155,22 @@ Hero desktop split 50/50 or 45/55; indigo copy panel with white text, photograph
 
 Onboarding: one concept per screen (free sharing, nearby discovery, giving/review, safe/private/free). Use simplified flat editorial illustrations with consistent black/indigo outlines, pastel purple, muted coral, mustard, teal and green as illustration-only colours; generic city buildings, fewer elements, no landmarks, logo, captions, price tags or app chrome baked into assets. Actual headline, copy, progress and buttons are native HTML. Indicate current step with text or accessible label as well as dots. Allow Skip if supported; respect reduced motion.
 
+### 4.12 Founder quotes (approved exception, V1.1)
+The founders' own words on Our story (Rikhil and Savita Halarneker) are set in a handwriting face to feel personal, like a note written in blue pen. This is the only place a second typeface is used.
+
+| Property | Value |
+|---|---|
+| Typeface | `Kalam` 400 (SIL Open Font License; self-hosted woff2, `font-display: swap`), fallback `"Noto Sans", cursive` |
+| Colour | `pen-blue` `#1D3B8F` on white cards (contrast about 10:1) |
+| Size / line height | 18px (1.13rem) / 1.55; never smaller |
+| Element | `blockquote` inside the founder card; quote marks are part of the text; no vertical rule or border |
+| Card header | 64px circular photo with 3px `brand-magenta` ring, name (H3), role line, optional LinkedIn link |
+
+Rules: use it only for verbatim founder quotes that the founders have approved. Do not use it for headings, buttons, form text, legal text, translations into Kannada or Hindi (fall back to the body font), or long instructional copy. Always show the full quote; no "Read more" truncation.
+
+### 4.13 Homepage hero decision (V1.1)
+Approved 15 December 2026: split layout on desktop (indigo copy panel 45%, photo 55%), stacked on phones (photo first at 4:3, then the indigo copy panel with actions). No parallax or scroll-linked motion. No text over the photograph.
+
 ## 5. Layout principles
 
 4px base spacing; semantic tokens below are rem at 16px default.
@@ -236,6 +252,7 @@ Breakpoints are guidance, not device detection. Use content-driven CSS; support 
   --color-warning: #835400; --color-warning-bg: #FFF1D6;
   --color-danger: #A32638; --color-danger-bg: #FDECEF;
   --color-info: #315A89; --color-info-bg: #EAF1FB;
+  --color-pen-blue: #1D3B8F; /* founder quotes only, 4.12 */
   --color-disabled-bg: #ECE8EF; --color-disabled-ink: #625D70;
   --font-body: Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem;
