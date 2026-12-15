@@ -17,6 +17,7 @@ equipment. Bengaluru pilot, in English, Kannada and Hindi.
 | Database tests (pgTAP, 61 checks) | `supabase/tests/` |
 | Accessibility and layout tests (Playwright + axe) | `e2e/` |
 | Translations and automated checks | `src/i18n/`, `scripts/i18n/` |
+| Design system (source of truth for UI) | `DESIGN-uenable.md` |
 | Logo colour options | `public/brand/`, `docs/design/logo-options.html` |
 | Guides | `docs/` |
 
