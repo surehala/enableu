@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Noto_Sans, Noto_Sans_Kannada, Noto_Sans_Devanagari } from "next/font/google";
 import { locales } from "@/i18n/config";
+import { brand } from "@/config/brand";
 import { getMessages } from "@/i18n/dictionaries";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import "../globals.css";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { themeColor: "#115e59", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: brand.themeColor, width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -44,23 +45,34 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {t.common.skipToContent}
         </a>
         {isPreview && (
-          <p className="bg-sun-soft px-4 py-2 text-center text-sm text-ink">{t.common.previewBanner}</p>
+          <p className="bg-house px-4 py-2 text-center text-sm font-semibold text-sun">{t.common.previewBanner}</p>
         )}
-        <header className="border-b border-line-soft bg-raised">
-          <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3">
+        <header className="z-40 bg-raised shadow-[var(--shadow-nav)] md:sticky md:top-0">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
             <Link href={`/${lang}`} className="inline-flex min-h-11 items-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG, no optimisation needed */}
-              <img src="/brand/logo-b-sun-badge.svg" alt={t.common.homeLink} width={132} height={29} />
+              <img src={brand.logo.src} alt={t.common.homeLink} width={brand.logo.width} height={brand.logo.height} />
             </Link>
-            <LanguageSwitcher current={lang} label={t.common.languageLabel} />
+            <div className="flex flex-wrap items-center gap-2">
+              <LanguageSwitcher current={lang} label={t.common.languageLabel} />
+              <Link href={`/${lang}/sign-in`} className="btn-outline btn-sm">{t.nav.signIn}</Link>
+            </div>
           </div>
         </header>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <footer className="border-t border-line-soft bg-raised">
-          <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-ink-soft">
-            <p>{t.footer.rights}</p>
+        <footer className="on-dark bg-house text-white">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:grid-cols-[1fr_auto] sm:px-6">
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small static SVG */}
+              <img src={brand.logoOnDark.src} alt="" width={brand.logoOnDark.width} height={brand.logoOnDark.height} />
+              <p className="mt-3 text-on-dark-soft">{t.footer.rights}</p>
+            </div>
+            <ul className="flex flex-wrap gap-x-6 sm:flex-col sm:gap-x-0">
+              <li><Link href={`/${lang}/terms`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t.footer.terms}</Link></li>
+              <li><Link href={`/${lang}/privacy`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{t.footer.privacy}</Link></li>
+            </ul>
           </div>
         </footer>
       </body>

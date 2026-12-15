@@ -14,7 +14,7 @@ export function LanguageSwitcher({ current, label }: { current: string; label: s
               lang={l}
               hrefLang={l}
               aria-current={l === current ? "page" : undefined}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-control px-3 text-ink underline-offset-4 hover:underline aria-[current=page]:bg-sun-soft aria-[current=page]:font-semibold"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-ink hover:bg-ceramic aria-[current=page]:bg-mint aria-[current=page]:font-semibold aria-[current=page]:text-primary-strong"
             >
               {localeNames[l]}
             </Link>
