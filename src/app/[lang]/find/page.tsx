@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { format, getMessages, type Messages } from "@/i18n/dictionaries";
@@ -6,6 +5,10 @@ import { AGE_BANDS, CONDITIONS, countByCategory, getReferenceData, localName, pa
 import { categoryIcon } from "@/lib/category-icons";
 import { ListingCard } from "@/components/listing-card";
 import { Icon } from "@/components/icon";
+
+// Find renders completely on the server before it is sent (no streaming), so
+// search and filters work on slow phones and with JavaScript off.
+export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/find">): Promise<Metadata> {
   const t = await getMessages((await params).lang);
@@ -19,9 +22,7 @@ export default async function FindPage({ params, searchParams }: PageProps<"/[la
     <div className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-3xl font-bold">{t.find.title}</h1>
       <p className="mt-2 text-ink-soft">{t.find.intro}</p>
-      <Suspense fallback={<p className="mt-6">…</p>}>
-        <FindBody lang={lang} t={t} searchParams={searchParams} />
-      </Suspense>
+      <FindBody lang={lang} t={t} searchParams={searchParams} />
     </div>
   );
 }

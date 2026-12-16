@@ -79,7 +79,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             <Suspense fallback={<NavList lang={lang} label={t.nav.main} items={nav} />}>
               <SiteNav lang={lang} label={t.nav.main} items={nav} />
             </Suspense>
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1">
               <LanguageSwitcher current={lang} label={t.common.languageLabel} />
               <SiteMenu label={t.nav.menu} links={menu} />
             </div>

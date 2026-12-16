@@ -20,7 +20,7 @@ export function LanguageSwitcher({ current, label }: { current: string; label: s
           const pathname = window.location.pathname + window.location.search;
           router.push(pathname.replace(new RegExp(`^/${current}(?=/|$)`), `/${next}`) || `/${next}`);
         }}
-        className="min-h-11 rounded-full border border-line bg-raised py-1 pl-3 pr-8 text-base"
+        className="min-h-11 max-w-full rounded-full border border-line bg-raised py-1 pl-3 pr-8 text-base"
       >
         {locales.map((l) => (
           <option key={l} value={l} lang={l}>{localeNames[l]}</option>
