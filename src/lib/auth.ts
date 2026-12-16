@@ -27,9 +27,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   };
 }
 
-export async function requireUser(lang: string): Promise<CurrentUser> {
+/** `next` is the page to come back to after signing in (one of our own paths). */
+export async function requireUser(lang: string, next?: string): Promise<CurrentUser> {
   const user = await getCurrentUser();
-  if (!user) redirect(`/${lang}/sign-in`);
+  if (!user) redirect(next ? `/${lang}/sign-in?next=${encodeURIComponent(next)}` : `/${lang}/sign-in`);
   return user;
 }
 
@@ -40,9 +41,9 @@ export async function hasProfile(userId: string): Promise<boolean> {
 }
 
 /** Signed in AND has completed the welcome step. */
-export async function requireMember(lang: string): Promise<CurrentUser> {
-  const user = await requireUser(lang);
-  if (!(await hasProfile(user.id))) redirect(`/${lang}/welcome`);
+export async function requireMember(lang: string, next?: string): Promise<CurrentUser> {
+  const user = await requireUser(lang, next);
+  if (!(await hasProfile(user.id))) redirect(next ? `/${lang}/welcome?next=${encodeURIComponent(next)}` : `/${lang}/welcome`);
   return user;
 }
 
