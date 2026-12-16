@@ -50,7 +50,7 @@
     "impactNote": "These numbers count only handovers that both people have confirmed.",
     "safetyTitle": "Safety first",
     "safetyBody": "{appName} connects people and equipment. It does not prescribe medical devices or guarantee that an item is clinically suitable. Some items need a qualified review before they can be handed over.",
-    "neverPay": "{appName} is free. Nobody should ever ask you for money, a deposit or a fee."
+    "neverPay": "{appName} is free to use. Most things here are given free. A giver may ask you to cover travel or courier costs, up to ₹500, only if it is shown on the listing. Never pay in advance."
   },
   "footer": {
     "rights": "{appName}. People Helping People.",
@@ -130,7 +130,7 @@
     "privacyLink": "Privacy notice",
     "keyPointsTitle": "Before you join, please read",
     "keyPoint1": "{appName} is free. We never charge a fee to list or receive anything.",
-    "keyPoint2": "Items are given free. Never pay anyone, and report anyone who asks for money.",
+    "keyPoint2": "Most items are free. Some givers may ask you to cover travel or courier costs, up to ₹500, always shown on the listing. Never pay in advance.",
     "keyPoint3": "{appName} only lists items and helps people find each other. Every exchange is between the two members.",
     "keyPoint4": "Equipment is passed on as it is. Check it, and ask a doctor or therapist before using it. You use it at your own risk.",
     "keyPoint5": "{appName} is not responsible for the quality or safety of items, for any harm or damage, now or later, or for how members behave.",

@@ -74,7 +74,7 @@ test.describe("sign-up with a phone code", () => {
     const versions = sql(
       `select string_agg(distinct policy_version, ',') from public.consents c join auth.users u on u.id = c.user_id where u.phone = '91${phone}'`,
     );
-    expect(versions).toBe("2026-12-draft-2");
+    expect(versions).toBe("2026-12-draft-3");
 
     // Signing out ends the session; private pages send visitors back to sign in.
     await page.getByRole("button", { name: "Sign out" }).click();
