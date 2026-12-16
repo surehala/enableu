@@ -23,6 +23,17 @@
     "welcome.keyPoint6",
     "welcome.riskLabel",
     "welcome.errors.risk",
-    "welcome.fullTerms"
+    "welcome.fullTerms",
+    "item.costSome",
+    "item.neverPay",
+    "item.askIntro",
+    "item.messageHint",
+    "item.rules",
+    "give.referralNote",
+    "give.costHint",
+    "give.ownership",
+    "give.rules",
+    "give.localityHint",
+    "give.photo.hint"
   ]
 }
