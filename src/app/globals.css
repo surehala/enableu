@@ -69,8 +69,11 @@ html {
   letter-spacing: 0;
 }
 
-h1 {
-  color: var(--color-brand);
+/* In the base layer so a utility such as text-white can override it. */
+@layer base {
+  h1 {
+    color: var(--color-brand);
+  }
 }
 
 /* A visible, consistent focus indicator for keyboard users (WCAG 2.4.7, 2.4.13). */

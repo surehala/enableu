@@ -11,7 +11,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       {/* Split hero (DESIGN-uenable.md): photo first on phones; indigo panel + photo side by side on desktop. */}
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6">
         <section aria-labelledby="hero-title" className="on-dark grid overflow-hidden rounded-[1.5rem] bg-house text-white min-[900px]:grid-cols-[45fr_55fr]">
           <div className="aspect-[4/3] min-[900px]:order-2 min-[900px]:aspect-auto">
             {/* eslint-disable-next-line @next/next/no-img-element -- one static, already-optimised photo */}
@@ -21,12 +21,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <p className="inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-white/15 px-3 py-1 text-sm font-bold">
               <Icon name="map-pin" className="size-4" /> {t.home.heroChip}
             </p>
-            <h1 id="hero-title" className="mt-3 text-3xl font-extrabold leading-tight break-words min-[900px]:text-[2.75rem]">
+            <h1 id="hero-title" className="mt-3 text-3xl font-extrabold leading-tight break-words text-white min-[900px]:text-[2.75rem]">
               {t.home.heroTitle}
             </h1>
             <p className="mt-4 text-lg leading-relaxed text-on-dark-soft">{t.home.heroBody}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link href={`/${lang}/find`} className="btn bg-white text-house hover:bg-mint">
+              <Link href={`/${lang}/find`} className="btn-on-dark">
                 <Icon name="search" className="size-5" /> {t.home.ctaFind}
               </Link>
               <Link href={`/${lang}/give`} className="btn-outline-on-dark">
