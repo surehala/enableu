@@ -208,3 +208,62 @@ where safety_notes_en like '%EnableU%';
 update public.app_settings set description = replace(description, 'EnableU', 'Uenable')
 where description like '%EnableU%';
 update public.app_settings set value = '"2026-12-draft-3"' where key = 'policy_version';
+
+-- 6. Coordinator: close a report -------------------------------------------------
+-- 'restore'  : nothing wrong found. A listing hidden by the report goes back
+--              on Find; a paused handover carries on from where it was.
+-- 'remove'   : the report is upheld. The listing stays hidden (suspended) and a
+--              paused handover is cancelled.
+-- 'note'     : close the report without changing anything else.
+create or replace function public.resolve_report(p_report_id uuid, p_action text, p_note text)
+returns public.report_status language plpgsql security definer set search_path = ''
+as $$
+declare
+  v_report public.reports%rowtype;
+  v_ex public.exchanges%rowtype;
+  v_status public.report_status;
+begin
+  if not public.is_staff() then raise exception 'forbidden'; end if;
+  if p_action not in ('restore', 'remove', 'note') then raise exception 'invalid_input: unknown action'; end if;
+  if p_action <> 'note' and coalesce(trim(p_note), '') = '' then raise exception 'invalid_input: a note is required'; end if;
+  select * into v_report from public.reports where id = p_report_id for update;
+  if not found then raise exception 'not_found'; end if;
+  if v_report.status in ('resolved', 'dismissed') then raise exception 'invalid_state'; end if;
+
+  if v_report.target_type = 'listing' then
+    if p_action = 'restore' then
+      update public.listings set status = 'available'
+      where id = v_report.target_id and status = 'suspended'
+        and not exists (select 1 from public.reports r where r.target_id = v_report.target_id
+                        and r.id <> p_report_id and r.status in ('open', 'investigating'));
+    elsif p_action = 'remove' then
+      update public.listings set status = 'suspended', review_note = p_note
+      where id = v_report.target_id and status in ('available', 'reserved', 'suspended');
+    end if;
+  elsif v_report.target_type = 'exchange' then
+    select * into v_ex from public.exchanges where id = v_report.target_id for update;
+    if found and v_ex.status = 'incident_reported' then
+      if p_action = 'restore' then
+        update public.exchanges set status = case
+            when v_ex.donor_confirmed_at is not null or v_ex.recipient_confirmed_at is not null then 'awaiting_confirmation'
+            when v_ex.handover_planned_for is not null then 'handover_planned'
+            when v_ex.donor_contact_consent and v_ex.recipient_contact_consent then 'contact_shared'
+            else 'accepted' end::public.exchange_status
+        where id = v_ex.id;
+      elsif p_action = 'remove' then
+        update public.exchanges set status = 'cancelled', closed_reason = p_note where id = v_ex.id;
+        update public.interests set status = 'withdrawn' where id = v_ex.interest_id;
+        update public.listings set status = 'suspended', review_note = p_note
+        where id = v_ex.listing_id and status in ('available', 'reserved');
+      end if;
+    end if;
+  end if;
+
+  v_status := case when p_action = 'restore' then 'dismissed' else 'resolved' end;
+  update public.reports set status = v_status, resolution_note = nullif(trim(p_note), ''),
+    resolved_at = now(), assigned_to = auth.uid()
+  where id = p_report_id;
+  return v_status;
+end $$;
+revoke all on function public.resolve_report(uuid, text, text) from public, anon;
+grant execute on function public.resolve_report(uuid, text, text) to authenticated;

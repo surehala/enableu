@@ -118,3 +118,10 @@ export async function logTime(form: FormData) {
     });
   }, "Time logged.");
 }
+
+export async function resolveReport(form: FormData) {
+  const action = field(form, "action");
+  await staffAction("/en/admin/reports", (db) =>
+    db.rpc("resolve_report", { p_report_id: field(form, "report_id"), p_action: action, p_note: field(form, "note") }),
+    action === "restore" ? "Report closed. The listing or handover is back as it was." : action === "remove" ? "Report upheld. The listing is hidden." : "Report closed.");
+}
