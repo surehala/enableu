@@ -8,6 +8,7 @@ import { emailSchema, normaliseIndianMobile, type OtpTarget } from "@/lib/otp-ta
 import { clearPending, readPending, savePending } from "@/lib/otp-cookie";
 import { safeNext } from "@/lib/safe-next";
 import { phoneSignInEnabled } from "./phone-enabled";
+import { testPasswordSignInEnabled } from "./test-accounts";
 import type { FormState } from "@/components/forms";
 
 function isRateLimited(error: { status?: number; code?: string } | null) {
@@ -83,6 +84,27 @@ export async function verifyCode(lang: string, _prev: FormState, formData: FormD
   await clearPending();
   const profile = await hasProfile(data.user.id);
   redirect(profile ? pending.next : `/${lang}/welcome?next=${encodeURIComponent(pending.next)}`);
+}
+
+export async function signInWithTestPassword(lang: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  const t = await getMessages(lang);
+  if (!testPasswordSignInEnabled()) return { message: t.auth.errors.send_failed };
+  const values = { email: String(formData.get("email") ?? "").trim().toLowerCase() };
+  const password = String(formData.get("password") ?? "");
+  const next = safeNext(formData.get("next"), lang);
+  const errors: Record<string, string> = {};
+  if (!emailSchema.safeParse(values.email).success) errors.email = t.auth.errors.invalid_email;
+  if (!password) errors.password = t.auth.errors.password_missing;
+  if (Object.keys(errors).length) return { errors, values };
+
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.auth.signInWithPassword({ email: values.email, password });
+  if (error || !data.user) {
+    // Same message for an unknown email and a wrong password, so accounts can't be guessed.
+    return { message: isRateLimited(error) ? t.auth.errors.rate_limited : t.auth.errors.wrong_password, values };
+  }
+  const profile = await hasProfile(data.user.id);
+  redirect(profile ? next : `/${lang}/welcome?next=${encodeURIComponent(next)}`);
 }
 
 export async function signOut(lang: string) {

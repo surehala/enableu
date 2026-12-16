@@ -5,6 +5,7 @@ import { format, getMessages } from "@/i18n/dictionaries";
 import { isStaff, requireMember } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOut } from "../sign-in/actions";
+import { Icon } from "@/components/icon";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/account">): Promise<Metadata> {
   const t = await getMessages((await params).lang);
@@ -33,7 +34,16 @@ async function AccountBody({ lang }: { lang: string }) {
   return (
     <>
       <p className="mt-3 text-lg">{format(t.account.greeting, { name: profile?.display_name ?? "" })}</p>
-      <p className="mt-2 text-ink-soft">{t.account.comingSoon}</p>
+      <ul className="mt-6 grid gap-3">
+        {([["activity", t.activity.title, "arrows-exchange"], ["give", t.give.title, "gift"], ["ask", t.ask.pageTitle, "hand-stop"], ["find", t.find.title, "search"]] as const).map(([href, label, icon]) => (
+          <li key={href}>
+            <Link href={`/${lang}/${href}`} className="card flex min-h-14 items-center gap-3 p-4 font-semibold hover:border-primary">
+              <Icon name={icon} className="size-6 text-primary" /> {label}
+              <Icon name="chevron-right" className="ml-auto size-5 text-ink-soft" />
+            </Link>
+          </li>
+        ))}
+      </ul>
       {staff && (
         <p className="mt-6">
           <Link href="/en/admin" className="btn">

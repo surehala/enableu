@@ -9,6 +9,7 @@ const NAV = [
   ["/listings", "Review queue"],
   ["/people", "Held records"],
   ["/requests", "Requests and handovers"],
+  ["/reports", "Reports"],
   ["/categories", "Categories and switches"],
   ["/audit", "Audit log"],
   ["/time", "Time log"],

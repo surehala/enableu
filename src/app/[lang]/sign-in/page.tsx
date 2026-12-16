@@ -7,6 +7,8 @@ import { safeNext } from "@/lib/safe-next";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { phoneSignInEnabled } from "./phone-enabled";
 import { SignInForm } from "./sign-in-form";
+import { TestPasswordForm } from "./test-password-form";
+import { testPasswordSignInEnabled } from "./test-accounts";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/sign-in">): Promise<Metadata> {
   const t = await getMessages((await params).lang);
@@ -32,12 +34,26 @@ async function SignInBody({ lang, searchParams }: { lang: string; searchParams: 
   const t = await getMessages(lang);
   const sp = await searchParams;
   const next = safeNext(sp.next, lang);
-  if (!isSupabaseConfigured) return <p className="mt-6 rounded-card bg-sun-soft p-4">{t.auth.errors.send_failed}</p>;
+  if (!isSupabaseConfigured) return <p className="mt-6 rounded-card bg-amber-bg p-4">{t.auth.errors.send_failed}</p>;
   if (await getCurrentUser()) redirect(next);
   const phoneEnabled = await phoneSignInEnabled();
+  const testMode = testPasswordSignInEnabled();
   return (
+    <>
+    {testMode && (
+      <section aria-labelledby="test-h" className="card mt-6 border-l-[6px] border-magenta p-5 sm:p-6">
+        <h2 id="test-h" className="text-xl font-bold text-brand">{t.auth.testTitle}</h2>
+        <p className="mb-4 mt-1 text-ink-soft">{t.auth.testIntro}</p>
+        <TestPasswordForm
+          lang={lang}
+          next={next}
+          copy={{ emailLabel: t.auth.emailLabel, passwordLabel: t.auth.passwordLabel, submit: t.auth.testSubmit, checking: t.auth.checking, errorTitle: t.common.errorSummaryTitle }}
+        />
+      </section>
+    )}
+    {testMode && <h2 className="mt-8 text-xl font-bold text-brand">{t.auth.orCode}</h2>}
     <div className="card mt-6 p-5 sm:p-6">
-      {sp.expired === "1" && <p role="status" className="mb-4 rounded-card bg-sun-soft p-4">{t.auth.errors.expired}</p>}
+      {sp.expired === "1" && <p role="status" className="mb-4 rounded-card bg-amber-bg p-4">{t.auth.errors.expired}</p>}
       <SignInForm
         lang={lang}
         next={next}
@@ -50,5 +66,6 @@ async function SignInBody({ lang, searchParams }: { lang: string; searchParams: 
         }}
       />
     </div>
+    </>
   );
 }

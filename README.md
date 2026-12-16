@@ -1,4 +1,4 @@
-# EnableU
+# Uenable
 
 **Helping people. Enabling possibilities.**
 A free, community-driven Progressive Web App where people with disabilities, older adults,

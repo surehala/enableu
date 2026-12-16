@@ -7,12 +7,13 @@ import { recordInspection, reviewListing } from "../actions";
 export const metadata = { title: "Review queue" };
 
 type Row = {
-  id: string; submitted_at: string | null; assisted_contact_id: string | null;
+  id: string; submitted_at: string | null; assisted_contact_id: string | null; cost_amount: number; cost_note: string | null;
   locality: { name_en: string } | null;
   item: {
     id: string; title: string; description: string | null; condition: string; defects: string | null;
     category: { name_en: string; policy: { pathway: string } | null } | null;
     inspections: { outcome: string; kind: string; created_at: string }[];
+    media: { private_path: string; sort_order: number }[];
   } | null;
 };
 
@@ -34,9 +35,16 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
   const sp = await searchParams;
   const db = await createSupabaseServerClient();
   const { data } = await db.from("listings")
-    .select("id, submitted_at, assisted_contact_id, locality:localities(name_en), item:items(id, title, description, condition, defects, category:categories(name_en, policy:category_policies(pathway)), inspections(outcome, kind, created_at))")
+    .select("id, submitted_at, assisted_contact_id, cost_amount, cost_note, locality:localities(name_en), item:items(id, title, description, condition, defects, category:categories(name_en, policy:category_policies(pathway)), inspections(outcome, kind, created_at), media:item_media(private_path, sort_order))")
     .eq("status", "submitted").order("submitted_at", { ascending: true }).returns<Row[]>();
   const rows = data ?? [];
+  // Photos are private until approval; staff read them through short-lived links.
+  const paths = rows.flatMap((r) => (r.item?.media ?? []).map((m) => m.private_path));
+  const urls = new Map<string, string>();
+  if (paths.length) {
+    const { data: signed } = await db.storage.from("item-photos").createSignedUrls(paths, 600);
+    for (const x of signed ?? []) if (x.path && x.signedUrl) urls.set(x.path, x.signedUrl);
+  }
   return (
     <div className="mt-6">
       <Banner searchParams={sp} />
@@ -57,6 +65,22 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                 </div>
                 <p className={`mt-1 text-sm ${age >= 72 ? "font-semibold text-danger" : age >= 48 ? "font-semibold text-amber" : "text-ink-soft"}`}>
                   Waiting {age} hours{age >= 72 ? ", past the 72-hour promise" : ""} · {r.item?.category?.name_en} · {r.locality?.name_en} · condition: {r.item?.condition.replace("_", " ")}
+                </p>
+                {(r.item?.media.length ?? 0) > 0 ? (
+                  <ul className="mt-3 flex flex-wrap gap-2" aria-label="Photos">
+                    {[...(r.item?.media ?? [])].sort((a, b) => a.sort_order - b.sort_order).map((m, i) => urls.get(m.private_path) && (
+                      <li key={m.private_path}>
+                        <a href={urls.get(m.private_path)} target="_blank" rel="noopener" className="block">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- signed private photo */}
+                          <img src={urls.get(m.private_path)} alt={`Photo ${i + 1} (opens full size)`} className="size-28 rounded-xl object-cover" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : <p className="mt-2 text-sm font-semibold text-amber">No photos</p>}
+                <p className="mt-2 text-sm">
+                  <strong>Costs:</strong> {r.cost_amount > 0 ? `₹${r.cost_amount} for ${r.cost_note ?? "travel or courier"}` : "none (free)"}
+                  {r.cost_amount > 0 && " · check the reason is travel or courier, not the item itself"}
                 </p>
                 {r.item?.description && <p className="mt-2">{r.item.description}</p>}
                 {r.item?.defects && <p className="mt-1"><strong>Known defects:</strong> {r.item.defects}</p>}

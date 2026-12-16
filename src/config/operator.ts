@@ -4,9 +4,11 @@
 export const operator = {
   legalName: null as string | null,        // e.g. the individual or entity registered for SMS (DLT)
   city: "Bengaluru, Karnataka, India",
-  contactEmail: null as string | null,     // separate EnableU email, planned
-  contactPhone: null as string | null,     // separate EnableU SIM, planned
-  grievanceOfficer: null as string | null, // name or role for privacy complaints
-  termsVersion: "2026-12-draft-2",         // must match app_settings.policy_version
-  termsUpdated: "2026-12-08",
+  contactEmail: "info@uenable.org" as string | null,
+  // A founder's personal number for the pilot: never show a person's name with it.
+  contactPhone: "+91 98451 93632" as string | null,
+  whatsapp: "919845193632" as string | null,
+  grievanceOfficer: "info@uenable.org" as string | null, // a named officer may be needed; lawyer to confirm
+  termsVersion: "2026-12-draft-3",         // must match app_settings.policy_version
+  termsUpdated: "2026-12-15",
 };

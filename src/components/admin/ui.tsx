@@ -14,7 +14,7 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 
 export function Pathway({ value }: { value: string }) {
   const style = value === "DIRECT" ? "bg-[#d7f0e9] text-primary-strong"
-    : value === "REVIEW_REQUIRED" ? "bg-sun-soft text-amber" : "bg-[#f9dcd9] text-danger";
+    : value === "REVIEW_REQUIRED" ? "bg-amber-bg text-amber" : "bg-[#f9dcd9] text-danger";
   const label = value === "DIRECT" ? "Direct" : value === "REVIEW_REQUIRED" ? "Review required" : "Referral only";
   return <span className={`inline-block rounded-full px-2 py-0.5 text-sm font-semibold ${style}`}>{label}</span>;
 }

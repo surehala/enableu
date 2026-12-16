@@ -1,26 +1,31 @@
-import Link from "next/link";
+"use client";
+
+import { useRouter } from "next/navigation";
 import { localeNames, locales } from "@/i18n/config";
 
-// Plain links (no JavaScript needed), each labelled in its own language and
-// marked with lang so screen readers pronounce it correctly.
+// A compact dropdown, English first. Each option is marked with its own lang
+// so screen readers pronounce it correctly. Changing it opens the same page
+// in the chosen language.
 export function LanguageSwitcher({ current, label }: { current: string; label: string }) {
+  const router = useRouter();
   return (
-    <nav aria-label={label}>
-      <ul className="flex flex-wrap gap-1">
+    <div>
+      <label htmlFor="lang-select" className="sr-only">{label}</label>
+      <select
+        id="lang-select"
+        value={current}
+        onChange={(e) => {
+          const next = e.target.value;
+          // Read the path when it is needed, so the header can be prerendered.
+          const pathname = window.location.pathname + window.location.search;
+          router.push(pathname.replace(new RegExp(`^/${current}(?=/|$)`), `/${next}`) || `/${next}`);
+        }}
+        className="min-h-11 max-w-full rounded-full border border-line bg-raised py-1 pl-3 pr-8 text-base"
+      >
         {locales.map((l) => (
-          <li key={l}>
-            <Link
-              href={`/${l}`}
-              lang={l}
-              hrefLang={l}
-              aria-current={l === current ? "page" : undefined}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-ink hover:bg-ceramic aria-[current=page]:bg-mint aria-[current=page]:font-semibold aria-[current=page]:text-primary-strong"
-            >
-              {localeNames[l]}
-            </Link>
-          </li>
+          <option key={l} value={l} lang={l}>{localeNames[l]}</option>
         ))}
-      </ul>
-    </nav>
+      </select>
+    </div>
   );
 }

@@ -17,11 +17,11 @@ export const terms: LegalSection[] = [
     "Please keep one account per person and keep your phone number or email up to date.",
     "If you cannot use the app, a coordinator can help by phone. With your consent they keep a short record of your name, how to reach you and your area, and arrange things for you.",
   ]},
-  { id: "free", heading: "3. Free to use, and items are given free", body: [
+  { id: "free", heading: "3. Free to use; most items are given free", body: [
     "{appName} does not charge any fee to create an account, post a listing, ask for an item or arrange a handover, and it does not take any commission or share of anything exchanged.",
-    "Items on {appName} must be given freely. Members may not sell, rent, or ask for a deposit, a fee, a tip or any other payment for an item, or offer one. If anyone asks you for money, do not pay, and report it to us. We remove listings and suspend accounts that ask for payment.",
-    "If, despite this, any money, goods or favours change hands between members, that is a private matter between those members alone. {appName} is not part of it, does not handle or hold any money, and has no responsibility for it.",
-    "In the future we may offer some optional extra services that are paid. If we do, we will describe them and their price clearly, they will be optional, and you will only pay if you choose them and agree to separate terms. Listing and receiving items will stay free.",
+    "Most items on {appName} are given free. A giver may ask the receiver to cover their own costs of passing an item on, such as travel or courier charges, up to \u20b9500 per item, but only if the amount is shown on the listing before anyone asks for the item. Members may not sell or rent items, or ask for a price, deposit, fee or tip for the item itself, or for any amount above what the listing shows. Never pay in advance. If anyone asks you for more, do not pay, and report it to us. We remove listings and suspend accounts that break this rule.",
+    "Any cost a receiver agrees to cover is paid directly between the two members. {appName} does not handle or hold any money, is not part of that payment, and has no responsibility for it.",
+    "In the future we may offer some optional extra services that are paid. If we do, we will describe them and their price clearly, they will be optional, and you will only pay if you choose them and agree to separate terms. Listing and receiving items on {appName} will stay free.",
   ]},
   { id: "giving", heading: "4. Giving equipment", body: [
     "Only list equipment that is yours to give away.",
