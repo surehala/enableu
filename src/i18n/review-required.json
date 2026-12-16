@@ -34,6 +34,19 @@
     "give.ownership",
     "give.rules",
     "give.localityHint",
-    "give.photo.hint"
+    "give.photo.hint",
+    "ask.intro",
+    "ask.detailsHint",
+    "ask.costs",
+    "ask.rules",
+    "handover.contactBody",
+    "handover.planSafety",
+    "handover.doneGiver",
+    "handover.doneReceiver",
+    "handover.problemBody",
+    "handover.contactPrivacy",
+    "report.emergency",
+    "report.whatHappens",
+    "report.detailsHint"
   ]
 }

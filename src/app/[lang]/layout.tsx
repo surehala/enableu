@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
@@ -7,7 +8,7 @@ import { brand } from "@/config/brand";
 import { operator } from "@/config/operator";
 import { getMessages } from "@/i18n/dictionaries";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { SiteNav } from "@/components/site-nav";
+import { NavList, SiteNav } from "@/components/site-nav";
 import { SiteMenu } from "@/components/site-menu";
 import "../globals.css";
 
@@ -75,7 +76,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
               <img src={brand.logo.src} alt={t.common.homeLink} width={brand.logo.width} height={brand.logo.height} />
             </Link>
-            <SiteNav lang={lang} label={t.nav.main} items={nav} />
+            <Suspense fallback={<NavList lang={lang} label={t.nav.main} items={nav} />}>
+              <SiteNav lang={lang} label={t.nav.main} items={nav} />
+            </Suspense>
             <div className="ml-auto flex items-center gap-1">
               <LanguageSwitcher current={lang} label={t.common.languageLabel} />
               <SiteMenu label={t.nav.menu} links={menu} />

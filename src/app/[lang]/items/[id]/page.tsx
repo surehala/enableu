@@ -18,33 +18,26 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/items/[id]
   return { title: card?.title ?? t.find.title };
 }
 
-export default async function ItemPage({ params, searchParams }: PageProps<"/[lang]/items/[id]">) {
-  const { lang } = await params;
-  const t = await getMessages(lang);
+// The item id is only known at request time, so the whole page streams in.
+export default function ItemPage({ params, searchParams }: PageProps<"/[lang]/items/[id]">) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6">
-      <Link href={`/${lang}/find`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
-        <Icon name="arrow-left" className="size-5" /> {t.item.back}
-      </Link>
       <Suspense fallback={<p className="mt-6">…</p>}>
-        <ItemBody lang={lang} t={t} params={params} searchParams={searchParams} />
+        <ItemBody params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
 async function ItemBody({
-  lang,
-  t,
   params,
   searchParams,
 }: {
-  lang: string;
-  t: Messages;
-  params: Promise<{ id: string }>;
+  params: Promise<{ lang: string; id: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { id } = await params;
+  const { lang, id } = await params;
+  const t: Messages = await getMessages(lang);
   const sp = await searchParams;
   const card = await getCard(id);
   if (!card) notFound();
@@ -64,6 +57,10 @@ async function ItemBody({
   const ages = card.suits_age_bands.map((a) => t.age[a]).join(", ");
 
   return (
+    <>
+    <Link href={`/${lang}/find`} className="inline-flex min-h-12 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline">
+      <Icon name="arrow-left" className="size-5" /> {t.item.back}
+    </Link>
     <article className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div>
         {card.photoUrls.length ? (
@@ -164,5 +161,6 @@ async function ItemBody({
         </p>
       </div>
     </article>
+    </>
   );
 }

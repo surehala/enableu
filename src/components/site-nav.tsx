@@ -10,8 +10,14 @@ type Item = { href: string; label: string; icon: string; match: string[] };
 // One element in the DOM, so screen readers and keyboards meet it once.
 export function SiteNav({ lang, label, items }: { lang: string; label: string; items: Item[] }) {
   const pathname = usePathname();
-  const rest = pathname.replace(new RegExp(`^/${lang}`), "") || "/";
+  return <NavList lang={lang} label={label} items={items} pathname={pathname} />;
+}
+
+/** The same list without the current page marked, used while the path is not known yet. */
+export function NavList({ lang, label, items, pathname }: { lang: string; label: string; items: Item[]; pathname?: string }) {
+  const rest = pathname ? pathname.replace(new RegExp(`^/${lang}`), "") || "/" : null;
   const current = (it: Item) =>
+    rest !== null &&
     it.match.some((m) => (m === "/" ? rest === "/" : rest === m || rest.startsWith(`${m}/`)));
   return (
     <nav aria-label={label} className="site-nav">
