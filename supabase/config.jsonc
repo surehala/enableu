@@ -283,11 +283,11 @@
       //   "sender_name": "Admin"
       // },
 
-      // EnableU signs people in with a 6-digit code, not a link (works on shared phones
+      // Uenable signs people in with a 6-digit code, not a link (works on shared phones
       // and when the email is opened on another device).
       "template": {
         "magic_link": {
-          "subject": "Your EnableU sign-in code",
+          "subject": "Your Uenable sign-in code",
           "content_path": "./supabase/templates/sign-in-code.html"
         }
       },
@@ -311,7 +311,7 @@
       // If enabled, users need to confirm their phone number before signing in.
       "enable_confirmations": false,
       // Template for sending OTP to users
-      "template": "{{ .Code }} is your EnableU sign-in code. Do not share it with anyone.",
+      "template": "{{ .Code }} is your Uenable sign-in code. Do not share it with anyone.",
       // Controls the minimum amount of time that must pass before sending another sms otp.
       // Local tests sign in repeatedly; production should use 60s.
       "max_frequency": "1s",

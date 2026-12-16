@@ -14,7 +14,7 @@ test.describe("sign-up with a phone code", () => {
     resetTestPhone(`91${phone}`);
 
     await page.goto("/en/sign-in");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in or join EnableU");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sign in or join Uenable");
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
 
     // Validation errors are announced and linked to the field.
@@ -37,7 +37,7 @@ test.describe("sign-up with a phone code", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page).toHaveURL(/\/en\/welcome/);
     // After a client-side navigation the page title streams in; wait for it before auditing.
-    await expect(page).toHaveTitle(/Welcome to the EnableU community/);
+    await expect(page).toHaveTitle(/Welcome to the Uenable community/);
     expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
 
     // Terms are required; updates are optional and start unticked.

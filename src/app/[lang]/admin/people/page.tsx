@@ -8,7 +8,7 @@ export const metadata = { title: "Held records" };
 
 // Read aloud to the person before recording them. Kept short and plain.
 const CONSENT_STATEMENT =
-  "EnableU is a free, volunteer-run community. With your permission we will keep your first name, " +
+  "Uenable is a free, volunteer-run community. With your permission we will keep your first name, " +
   "phone number and area so a coordinator can arrange giving or receiving equipment for you. We will not " +
   "publish your name or number. We only share your number with the other person if you both agree. " +
   "You can ask us to remove your details at any time. The full terms and privacy notice are available if you would like them.";
@@ -70,7 +70,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
               <select id="language" name="language" className={input}>
                 <option value="kn">Kannada</option><option value="en">English</option><option value="hi">Hindi</option>
               </select></div>
-            <fieldset className="rounded-card border-2 border-amber bg-sun-soft p-3">
+            <fieldset className="rounded-card border-2 border-amber bg-amber-bg p-3">
               <legend className="px-1 font-semibold">Consent</legend>
               <p className="text-sm">Read this to them:</p>
               <blockquote className="mt-1 border-l-4 border-amber pl-3 text-sm">{CONSENT_STATEMENT}</blockquote>

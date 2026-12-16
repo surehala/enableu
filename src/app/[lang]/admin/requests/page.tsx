@@ -111,7 +111,7 @@ async function Body({ searchParams }: { searchParams: Promise<Record<string, str
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-lg font-bold">{r.title}</h3><Pathway value={pathway} />
                   {r.assisted_contact_id && <span className="rounded-full bg-line-soft px-2 py-0.5 text-sm font-semibold">Held record</span>}
-                  {r.urgency === "urgent" && <span className="rounded-full bg-sun-soft px-2 py-0.5 text-sm font-semibold text-amber">Urgent</span>}
+                  {r.urgency === "urgent" && <span className="rounded-full bg-amber-bg px-2 py-0.5 text-sm font-semibold text-amber">Urgent</span>}
                 </div>
                 <p className="text-sm text-ink-soft">{r.category?.name_en} · {r.locality?.name_en}{r.age_band ? ` · age ${r.age_band.replace("_", " to ").replace("plus", "and over")}` : ""}</p>
                 {r.details && <p className="mt-1">{r.details}</p>}

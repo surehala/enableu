@@ -19,7 +19,16 @@
     "howItWorks": "How it works",
     "about": "About",
     "joinFree": "Join free",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "main": "Main",
+    "home": "Home",
+    "find": "Find",
+    "give": "Give",
+    "activity": "Activity",
+    "account": "Account",
+    "menu": "Menu",
+    "contact": "Contact us",
+    "feedback": "Give feedback"
   },
   "home": {
     "heroTitle": "Helping people. Enabling possibilities.",

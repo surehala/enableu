@@ -10,7 +10,7 @@ export function fill(text: string): string {
     .replaceAll("{appName}", brand.name)
     .replaceAll("{operator}", operator.legalName ?? `the ${brand.name} founders (legal operator ${TBC})`)
     .replaceAll("{city}", operator.city)
-    .replaceAll("{contact}", [operator.contactEmail, operator.contactPhone].filter(Boolean).join(", ") || TBC)
+    .replaceAll("{contact}", [operator.contactEmail].filter(Boolean).join(", ") || TBC)
     .replaceAll("{grievance}", operator.grievanceOfficer ?? `the ${brand.name} grievance contact (${TBC})`);
 }
 
