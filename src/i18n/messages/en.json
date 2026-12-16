@@ -85,11 +85,18 @@
       "wrong_code": "That code didn't work. It may be mistyped or expired. Try again or send a new code.",
       "rate_limited": "Too many attempts. Please wait a minute and try again.",
       "send_failed": "We couldn't send the code just now. Please try again, or use email instead.",
-      "expired": "Your sign-in step expired. Please start again."
+      "expired": "Your sign-in step expired. Please start again.",
+      "password_missing": "Please enter your password.",
+      "wrong_password": "That email and password didn't match. Check them and try again."
     },
     "sending": "Sending…",
     "checking": "Checking…",
-    "resent": "A new code is on its way."
+    "resent": "A new code is on its way.",
+    "testTitle": "Sign in with a test account",
+    "testIntro": "For the people testing {appName} before launch. Use the email and password you were given.",
+    "passwordLabel": "Password",
+    "testSubmit": "Sign in",
+    "orCode": "Or sign in with a code"
   },
   "welcome": {
     "title": "Welcome to the {appName} community",

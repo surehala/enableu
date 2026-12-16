@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/config/brand";
 
-// Installable PWA basics. Icons in PNG sizes are added with the final logo (M4).
+// Installable PWA basics.
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: brand.name,
@@ -11,6 +11,10 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: brand.backgroundColor,
     theme_color: brand.themeColor,
-    icons: [{ src: "/brand/logo-c-on-teal.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [
+      { src: "/brand/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
   };
 }
